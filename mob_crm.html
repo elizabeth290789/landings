@@ -177,8 +177,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .crmm .crmm-hero__lead{max-width: 30em;margin: 14px auto 0;color: rgba(255, 255, 255, .94);font-size: 16px;line-height: 1.5;font-weight: 500;text-wrap: pretty}
 .crmm .crmm-hero__points{display: flex;flex-wrap: wrap;justify-content: center;gap: 8px 18px;margin-top: 18px;font-size: 14px;line-height: 20px;font-weight: 600}
 .crmm .crmm-hero__points li{display: inline-flex;align-items: center;gap: 8px}
-.crmm .crmm-hero__point-icon{display: inline-grid;place-items: center;flex: none;width: 20px;height: 20px;border-radius: 50%;background: var(--crmm-lime);color: #101510}
-.crmm .crmm-hero__point-icon svg{width: 15px;height: 15px;stroke-width: 2}
+.crmm .crmm-tick{display: inline-grid;place-items: center;flex: none;width: 20px;height: 20px;border-radius: 50%;background: var(--crmm-lime);color: #101510}
+.crmm .crmm-tick svg{width: 12px;height: 12px;stroke-width: 3.2}
 .crmm .crmm-hero__cta{margin-top: 24px}
 .crmm .crmm-hero__visual{width: min(78%, 300px);margin: 28px auto 0;filter: drop-shadow(0 22px 38px rgba(24, 10, 92, .38))}
 .crmm .crmm-hero__phone{width: 100%;clip-path: inset(0 round 15.5% 15.5% 0 0 / 12% 12% 0 0)}
@@ -304,9 +304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <div class="crmm" id="crmm-top">
 <svg class="crmm-sprite" aria-hidden="true" focusable="false">
-  <symbol id="crmm-i-invoice" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 12h8m-8 4h5"/></symbol>
-  <symbol id="crmm-i-clients" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4V20m1-15a3 3 0 0 1 0 6m5 9v-1.5a4 4 0 0 0-3-3.9"/></symbol>
-  <symbol id="crmm-i-rocket" viewBox="0 0 24 24"><path d="M21 3c-5.8.2-10.9 3.6-14 9l5 5c5.4-3.1 8.8-8.2 9-14ZM8 10H5l-3 5 5-1m7 2v3l-5 3 1-5m-4 1-3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="crmm-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="crmm-i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
   <symbol id="crmm-i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
   <symbol id="crmm-i-funnel" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
@@ -337,9 +335,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h1 class="crmm-hero__title" id="crmm-hero-title">Все продажи под&nbsp;рукой</h1>
       <p class="crmm-hero__lead">Контролируйте сделки и&nbsp;работайте с&nbsp;клиентами со&nbsp;смартфона в&nbsp;мобильной CRM Битрикс24.</p>
       <ul class="crmm-hero__points">
-        <li><span class="crmm-hero__point-icon" aria-hidden="true"><svg><use href="#crmm-i-invoice"/></svg></span>Счета с&nbsp;телефона</li>
-        <li><span class="crmm-hero__point-icon" aria-hidden="true"><svg><use href="#crmm-i-clients"/></svg></span>База клиентов</li>
-        <li><span class="crmm-hero__point-icon" aria-hidden="true"><svg><use href="#crmm-i-rocket"/></svg></span>Бесплатный старт</li>
+        <li><span class="crmm-tick" aria-hidden="true"><svg><use href="#crmm-i-check"/></svg></span>Счета с&nbsp;телефона</li>
+        <li><span class="crmm-tick" aria-hidden="true"><svg><use href="#crmm-i-check"/></svg></span>База клиентов</li>
+        <li><span class="crmm-tick" aria-hidden="true"><svg><use href="#crmm-i-check"/></svg></span>Бесплатный старт</li>
       </ul>
       <a class="crmm-btn crmm-btn--lg crmm-hero__cta" href="https://www.bitrix24.ru/create.php?coupon=autodemo-crm&b24_type=crm">Получить бесплатно</a>
       <p class="crmm-cta-note">Бесплатно для неограниченного числа пользователей</p>
