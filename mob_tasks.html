@@ -170,7 +170,8 @@
 .tskm .tskm-final__lead{font-size: 18px}
 }
 .tskm .tskm-footer{padding: 28px 0 calc(28px + env(safe-area-inset-bottom));color: #5f6270;font-size: 13px;line-height: 1.5;text-align: center}
-.tskm .tskm-footer__ad{font-size: 12px;color: #6b6e7a}
+.tskm .tskm-footer__note a{color: var(--tskm-blue-deep);text-decoration: underline;text-underline-offset: 2px}
+.tskm .tskm-footer__ad{margin-top: 10px;font-size: 12px;color: #6b6e7a}
 @media (prefers-reduced-motion: reduce){
 .tskm *,.tskm *::before,.tskm *::after{transition-duration: .01ms !important;animation-duration: .01ms !important}
 .tskm .tskm-tabs__phone{transform: none}
@@ -413,6 +414,7 @@
 
 <footer class="tskm-footer">
   <div class="tskm-wrap">
+    <p class="tskm-footer__note">Битрикс24 можно использовать бесплатно. Некоторые функции и&nbsp;лимиты могут отличаться от&nbsp;платных тарифов. Подробности&nbsp;— на&nbsp;странице <a href="https://www.bitrix24.ru/prices/">«Цены»</a>.</p>
     <p class="tskm-footer__ad">Реклама. ООО «1С-Битрикс» ИНН 7717586110</p>
   </div>
 </footer>
