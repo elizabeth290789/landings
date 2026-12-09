@@ -100,12 +100,23 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: .94rem; font-weight: 750; }
 #b24-mail .nav a { padding: 8px 13px; border-radius: 30px; text-decoration: none; }
 #b24-mail .nav a:hover { background: #ffffff24; }
-#b24-mail .hero-layout { min-height: 560px; display: grid; align-items: center; grid-template-columns: minmax(0, .99fr) minmax(0, 1.01fr); gap: 40px; padding-block: 52px 77px; outline: none; }
-#b24-mail .hero-copy { position: relative; z-index: 1; }
+#b24-mail .hero > .shell { --shell: 1380px; }
+#b24-mail .hero-layout {
+  min-height: 560px;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "copy visual" "actions visual";
+  column-gap: 40px;
+  padding-block: 52px 77px;
+  outline: none;
+}
+#b24-mail .hero-copy { grid-area: copy; }
+#b24-mail .hero-actions { grid-area: actions; }
 #b24-mail .hero-copy h1 { color: #fff; font-size: clamp(2.5rem, 3.85vw, 3.5rem); font-weight: 800; }
 #b24-mail .hero-copy h1 span { white-space: nowrap; }
 #b24-mail .hero-brand { color: #e8ff76; }
-#b24-mail .hero-copy > p { max-width: 525px; margin-top: 21px; color: #f0f4ff; font-size: clamp(1rem, 1.55vw, 1.2rem); }
+#b24-mail .hero-copy > p { max-width: 525px; margin-top: 21px; color: #f0f4ff; font-size: clamp(1rem, 1.55vw, 1.2rem); line-height: 1.5; text-wrap: balance; }
 #b24-mail .checks { margin: 0; padding: 0; list-style: none; display: grid; }
 #b24-mail .checks li { display: flex; align-items: flex-start; gap: 10px; }
 #b24-mail .checks li::before {
@@ -126,8 +137,8 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 100px; font-size: 1rem; font-weight: 800; text-decoration: none; line-height: 1.2; text-align: center; transition: background .2s, box-shadow .2s; }
 #b24-mail .button-lime { background: var(--lime); color: #1c3904; box-shadow: 0 8px 25px #132d4629; }
 #b24-mail .button-lime:hover { background: #e9ff71; box-shadow: 0 10px 32px #122f4344; }
-#b24-mail .hero-copy .button { margin-top: 26px; }
-#b24-mail .hero-visual { position: relative; min-width: 0; }
+#b24-mail .hero-actions .button { margin-top: 26px; }
+#b24-mail .hero-visual { grid-area: visual; align-self: center; position: relative; min-width: 0; }
 #b24-mail .orbit { position: absolute; pointer-events: none; width: 108%; height: 70%; border-radius: 50%; border: 1px solid #ffffff37; transform: rotate(-26deg); top: 15%; left: -4%; }
 #b24-mail .orbit-small { width: 99%; height: 80%; top: 12%; left: 0; transform: rotate(29deg); opacity: .65; }
 #b24-mail .hero-screenshot {
@@ -195,7 +206,7 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .story-copy h2 { font-size: clamp(1.95rem, 3.2vw, 3rem); }
 #b24-mail .story-copy p { margin-top: 17px; }
 #b24-mail .story-checks { margin-top: 18px; gap: 9px; font-weight: 750; --check-bg: #e4edff; }
-#b24-mail .story-copy .story-list-intro { color: var(--ink); font-weight: 750; }
+#b24-mail .story-copy .story-list-intro { color: var(--ink); }
 #b24-mail .story-list-intro + .story-checks { margin-top: 10px; }
 #b24-mail .migration-section { background: #f0f5ff; border-radius: 36px 36px 0 0; }
 #b24-mail .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; }
@@ -204,10 +215,12 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .step h3 { margin-top: 15px; }
 #b24-mail .guide-link { display: table; margin: 25px auto 0; color: #1645cb; font-size: 1.1rem; font-weight: 800; text-align: center; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 #b24-mail .guide-link:hover, #b24-mail .form-fallback a:hover { color: #122996; }
-#b24-mail .integration { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(25px,5vw,72px); align-items: center; margin-top: 60px; padding: clamp(24px,5vw,65px); border-radius: 27px; border: 1px solid var(--line); background: #fff; }
-#b24-mail .integration h2 { font-size: clamp(1.85rem, 3.2vw, 3rem); margin-top: 15px; }
-#b24-mail .integration-copy p { margin-top: 15px; color: var(--muted); }
-#b24-mail .integration-form { min-width: 0; }
+#b24-mail .integration { max-width: 800px; margin: 60px auto 0; padding: clamp(24px,5vw,48px); border-radius: 27px; border: 1px solid var(--line); background: #fff; }
+#b24-mail .integration-copy { margin-bottom: 24px; text-align: center; }
+#b24-mail .integration h2 { font-size: clamp(1.65rem, 3.2vw, 2.65rem); }
+#b24-mail .integration-copy p { max-width: 600px; margin: 12px auto 0; color: var(--muted); }
+#b24-mail .integration-form { max-width: 600px; margin-inline: auto; }
+#b24-mail .integration-form .b24-form-header { display: none; }
 #b24-mail .form-fallback { text-align: center; margin-top: 12px; color: #1645cb; font-size: .91rem; }
 #b24-mail .form-fallback a { text-underline-offset: 3px; }
 #b24-mail .ending {
@@ -228,7 +241,7 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .ending .button { min-height: 57px; margin-top: 24px; padding-inline: 33px; }
 @media (max-width: 1120px) {
 #b24-mail .shell { width: calc(100% - 64px); }
-#b24-mail .hero-layout { gap: 26px; }
+#b24-mail .hero-layout { column-gap: 26px; }
 #b24-mail .hero-checks { gap: 10px; padding-inline: 12px; }
 #b24-mail .section { padding-block: 74px; }
 #b24-mail .security-grid { gap: 12px 24px; }
@@ -251,11 +264,11 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 }
 @media (max-width: 870px) {
 #b24-mail .hero { min-height: 0; }
-#b24-mail .hero-layout { grid-template-columns: minmax(0,1fr); gap: 30px; padding-block: 52px 49px; }
-#b24-mail .hero-visual { width: min(100%, 610px); margin-inline: auto; }
+#b24-mail .hero-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "visual" "actions"; row-gap: 30px; padding-block: 52px 49px; }
+#b24-mail .hero-visual { width: min(100%, 760px); margin-inline: auto; }
 #b24-mail .hero-copy h1 { font-size: clamp(2.5rem, 7vw, 3.8rem); }
 #b24-mail .hero-copy > p { font-size: 1.13rem; }
-#b24-mail .hero-checks { padding-inline: 16px; }
+#b24-mail .hero-checks { margin-top: 0; padding-inline: 16px; }
 #b24-mail .features-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 #b24-mail .story-row { gap: 23px; }
 #b24-mail .steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -271,8 +284,8 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .hero-layout { padding-block: 39px 31px; gap: 20px; }
 #b24-mail .hero-copy h1 { font-size: clamp(1.91rem, 7.35vw, 3.5rem); }
 #b24-mail .hero-copy > p { font-size: 1rem; margin-top: 14px; }
-#b24-mail .hero-checks { margin-top: 20px; }
-#b24-mail .hero-copy .button { margin-top: 18px; }
+#b24-mail .hero-actions .button { margin-top: 18px; }
+#b24-mail .hero-visual { width: calc(100% + 12px); margin-inline: -6px; }
 #b24-mail .hero-screenshot { border-width: 3px; border-radius: 13px; box-shadow: 0 15px 40px #0c2a9d58, 0 0 0 4px #e0eeff27; }
 #b24-mail .section { padding-block: 58px; }
 #b24-mail .section-heading { margin-bottom: 24px; }
@@ -288,7 +301,7 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
 #b24-mail .story-reverse .mail-art { grid-column: auto; grid-row: auto; }
 #b24-mail .migration-section { border-radius: 26px 26px 0 0; }
 #b24-mail .step { padding: 16px 12px; border-radius: 15px; }
-#b24-mail .integration { grid-template-columns: minmax(0,1fr); padding: 18px 14px; margin-top: 36px; }
+#b24-mail .integration { padding: 24px 14px; margin-top: 36px; }
 }
 @media (max-width: 460px) {
 #b24-mail .site-header .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
@@ -724,7 +737,14 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
       <div class="hero-layout" id="b24-mail-main" tabindex="-1">
         <div class="hero-copy">
           <h1>Корпоративная почта внутри <span class="hero-brand">Битрикс24</span> <span>без рекламы</span></h1>
-          <p>Перенесите почту, сохранив письма и корпоративный домен.<br>Больше не надо оплачивать отдельный почтовый сервис</p>
+          <p>Перенесите почту, сохранив письма и корпоративный домен. Больше не надо оплачивать отдельный почтовый сервис.</p>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="orbit orbit-small" aria-hidden="true"></div>
+          <img class="hero-screenshot" src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/company/mail/1.1900w.png.webp?1796815296974" width="1900" height="1040" fetchpriority="high" alt="Входящие письма в корпоративной почте Битрикс24">
+        </div>
+        <div class="hero-actions">
           <ul class="checks hero-checks">
             <li>Миграция с прежнего сервиса</li>
             <li>Почта на своём домене</li>
@@ -734,11 +754,6 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
             <li>Создание задач и встреч из письма</li>
           </ul>
           <a class="button button-lime" href="https://www.bitrix24.ru/create.php?b24_type=social">Попробовать Битрикс24</a>
-        </div>
-        <div class="hero-visual">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="orbit orbit-small" aria-hidden="true"></div>
-          <img class="hero-screenshot" src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/company/mail/1.1900w.png.webp?1796815296974" width="1900" height="1040" fetchpriority="high" alt="Входящие письма в корпоративной почте Битрикс24">
         </div>
       </div>
     </div>
@@ -940,12 +955,11 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
           <li class="step"><span>04</span><h3>Переключите MX</h3><p>Обновите MX-запись, перенесите новые письма и завершите переход.</p></li>
         </ol>
         <a class="guide-link" href="https://helpdesk.bitrix24.ru/open/29328758/" target="_blank" rel="noopener">Полная инструкция по переносу почты</a>
-        <div class="integration" aria-labelledby="b24-mail-integration-title">
-          <div class="integration-copy">
-            <span class="icon-tile" aria-hidden="true"><i class="ico ico-people"></i></span>
+        <section class="integration" aria-labelledby="b24-mail-integration-title">
+          <header class="integration-copy">
             <h2 id="b24-mail-integration-title">Нужна помощь с переносом корпоративной почты в Битрикс24?</h2>
             <p>Сертифицированные партнеры Битрикс24 уточнят задачу, помогут осуществить перенос и настроить сервис</p>
-          </div>
+          </header>
           <div class="integration-form">
             <script data-b24-form="inline/57/wigzcs" data-skip-moving="true">
               (function (document) {
@@ -958,7 +972,7 @@ body:has(#b24-mail) :is(.block-wrapper, .landing-block, .landing-block-node-cont
             </script>
             <p class="form-fallback"><a href="https://www.bitrix24.ru/partners/vnedrenie/">Заявка на внедрение на сайте Битрикс24</a></p>
           </div>
-        </div>
+        </section>
       </div>
     </section>
     <section class="ending" aria-labelledby="b24-mail-ending-title">
