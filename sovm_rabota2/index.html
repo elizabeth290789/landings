@@ -92,6 +92,12 @@
       gap: clamp(20px, 2.4vw, 34px);
     }
 
+    @media (min-width: 992px) {
+      .b24-collab-menu__links {
+        margin-inline-start: clamp(0px, 30vw - 300px, 96px);
+      }
+    }
+
     .b24-collab-menu__links a {
       display: flex;
       align-items: center;
@@ -258,8 +264,7 @@
     }
 
     /* hero.html */
-    /* Hero and the following sections share this single page-level canvas. */
-    body {
+    #b24-collab-page {
       background-color: #07183f;
       background-image:
         radial-gradient(circle at 15% 38%, rgba(43, 116, 255, 0.28), transparent 24%),
@@ -603,7 +608,7 @@
       justify-content: center;
       gap: 16px;
       color: rgba(255, 255, 255, 0.94);
-      text-align: left;
+      text-align: center;
       background: transparent;
       border: 0;
       border-radius: 0;
@@ -685,13 +690,10 @@
       stroke-linecap: round;
     }
 
-    .b24-collab-hero__award-divider {
-      display: none;
-    }
-
     .b24-collab-hero__award-text {
       display: block;
-      max-width: min(100%, 720px);
+      min-width: 0;
+      text-align: center;
       font-size: clamp(16px, 1.45vw, 20px);
       font-weight: 600;
       line-height: 1.28;
@@ -1442,8 +1444,8 @@
       }
     }
 
-    /* 2_messenger.html */
-    .b24-messenger {
+    /* Мессенджер, видеозвонки, внешние участники и задачи */
+    .b24-feature {
       position: relative;
       isolation: isolate;
       width: 100%;
@@ -1456,7 +1458,7 @@
       background-image: none !important;
     }
 
-    .b24-messenger__glow {
+    .b24-feature__glow {
       position: absolute;
       z-index: -1;
       display: block;
@@ -1466,7 +1468,7 @@
       opacity: 0.2;
     }
 
-    .b24-messenger__glow--left {
+    .b24-feature__glow--left {
       width: 360px;
       height: 360px;
       top: 28%;
@@ -1474,7 +1476,7 @@
       background: #26a9ff;
     }
 
-    .b24-messenger__glow--right {
+    .b24-feature__glow--right {
       width: 320px;
       height: 320px;
       right: -220px;
@@ -1482,36 +1484,124 @@
       background: #796cff;
     }
 
-    .b24-messenger__container {
+    .b24-feature__container {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
     }
 
-    .b24-messenger__header {
+    .b24-feature__header {
       max-width: 900px;
       margin: 0 auto clamp(34px, 5vw, 64px);
       text-align: center;
     }
 
-    .b24-messenger__eyebrow {
-      display: block;
-      margin: 0 0 16px;
-      padding: 0;
-      color: #8eeeff;
-      font-size: clamp(16px, 1.24vw, 18px);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: 0.08em;
-      text-align: center;
-      text-shadow: 0 1px 8px rgba(60, 226, 255, 0.18);
+    .b24-feature__eyebrow {
+      position: relative;
+      z-index: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 55px;
+      margin: 0 0 18px;
+      padding: 17px 44px;
+      overflow: hidden;
+      border: 1px solid rgba(181, 245, 255, 0.42);
+      border-radius: 999px;
+      color: #ffffff;
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.26) 0 9%, transparent 34%),
+        radial-gradient(ellipse at 88% 78%, rgba(115, 99, 255, 0.2) 0 12%, transparent 38%),
+        linear-gradient(117deg, rgba(3, 10, 31, 0.88) 0%, rgba(6, 23, 62, 0.82) 32%, rgba(12, 45, 86, 0.78) 56%, rgba(6, 19, 54, 0.86) 100%);
+      box-shadow:
+        0 0 0 1px rgba(140, 236, 255, 0.16),
+        0 0 28px rgba(80, 226, 255, 0.24),
+        0 0 58px rgba(26, 217, 180, 0.22),
+        0 0 82px rgba(125, 105, 255, 0.18),
+        0 18px 54px rgba(3, 17, 55, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.54),
+        inset 0 -1px 0 rgba(137, 238, 255, 0.18),
+        inset 0 0 26px rgba(96, 232, 255, 0.18),
+        inset 0 -18px 34px rgba(1, 7, 28, 0.42);
+      backdrop-filter: blur(20px) saturate(1.35);
+      -webkit-backdrop-filter: blur(20px) saturate(1.35);
+      font-size: clamp(17px, 1.42vw, 20px);
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: 0.18px;
+      max-width: 100%;
+      text-shadow: 0 1px 1px rgba(0, 8, 28, 0.48);
+      transition: box-shadow 0.55s ease, border-color 0.55s ease, filter 0.55s ease;
     }
 
-    .b24-messenger__eyebrow-text {
-      color: inherit;
+    .b24-feature__eyebrow::before,
+    .b24-feature__eyebrow::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: inherit;
     }
 
-    .b24-messenger__title {
+    .b24-feature__eyebrow::before {
+      z-index: 0;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 12% 56%, rgba(255, 255, 255, 0.32) 0 1px, rgba(114, 241, 255, 0.42) 2px, transparent 11px),
+        radial-gradient(ellipse at 91% 47%, rgba(255, 255, 255, 0.26) 0 1px, rgba(72, 236, 198, 0.4) 2px, transparent 12px),
+        radial-gradient(ellipse at 76% 23%, rgba(0, 255, 190, 0.36) 0 3%, transparent 20%),
+        radial-gradient(ellipse at 31% 80%, rgba(37, 232, 184, 0.3) 0 5%, transparent 28%),
+        radial-gradient(ellipse at 65% 72%, rgba(97, 106, 255, 0.26) 0 8%, transparent 36%),
+        linear-gradient(104deg, transparent 0 12%, rgba(44, 237, 255, 0.1) 21%, rgba(53, 255, 206, 0.34) 31%, rgba(42, 225, 255, 0.2) 42%, transparent 56%),
+        linear-gradient(76deg, transparent 5%, rgba(8, 186, 166, 0.18) 26%, rgba(75, 255, 213, 0.3) 42%, rgba(120, 115, 255, 0.16) 63%, transparent 84%),
+        linear-gradient(136deg, rgba(6, 17, 52, 0.18), rgba(3, 42, 74, 0.34) 42%, rgba(2, 22, 56, 0.2));
+      background-size: auto, auto, 120% 130%, 140% 140%, 150% 150%, 220% 120%, 240% 140%, 100% 100%;
+      background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center;
+      opacity: 0.96;
+      mix-blend-mode: screen;
+      filter: saturate(1.18) blur(0.15px);
+      animation: b24-feature-eyebrow-aurora 10.8s ease-in-out infinite;
+      transition: opacity 0.55s ease, filter 0.55s ease;
+    }
+
+    .b24-feature__eyebrow::after {
+      z-index: 1;
+      inset: -1px;
+      padding: 1px;
+      background: linear-gradient(112deg, rgba(179, 247, 255, 0.85), rgba(78, 232, 255, 0.76) 20%, rgba(54, 244, 203, 0.82) 39%, rgba(134, 117, 255, 0.68) 62%, rgba(157, 218, 255, 0.76) 82%, rgba(229, 253, 255, 0.82));
+      background-size: 260% 260%;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 0 14px rgba(71, 228, 255, 0.3), 0 0 22px rgba(42, 235, 196, 0.18);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: b24-feature-eyebrow-border 9.6s ease-in-out infinite;
+      transition: filter 0.55s ease, opacity 0.55s ease;
+    }
+
+    .b24-feature__eyebrow:hover {
+      border-color: rgba(193, 251, 255, 0.58);
+      filter: brightness(1.06) saturate(1.12);
+      box-shadow: 0 0 0 1px rgba(167, 247, 255, 0.24), 0 0 34px rgba(74, 232, 255, 0.34), 0 0 70px rgba(28, 238, 195, 0.3), 0 0 96px rgba(135, 113, 255, 0.24), 0 20px 60px rgba(3, 24, 68, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(153, 246, 255, 0.24), inset 0 0 34px rgba(94, 238, 255, 0.25), inset 0 0 46px rgba(46, 241, 198, 0.16), inset 0 -18px 34px rgba(1, 7, 28, 0.36);
+    }
+
+    .b24-feature__eyebrow:hover::before {
+      opacity: 1;
+      filter: saturate(1.3) brightness(1.12) blur(0.12px);
+      animation-duration: 8s;
+    }
+
+    .b24-feature__eyebrow:hover::after {
+      opacity: 1;
+      filter: drop-shadow(0 0 12px rgba(96, 236, 255, 0.42)) drop-shadow(0 0 18px rgba(50, 240, 198, 0.28));
+      animation-duration: 5.8s;
+    }
+
+    .b24-feature__eyebrow-text {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .b24-feature__title {
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
@@ -1523,7 +1613,7 @@
       letter-spacing: -0.035em;
     }
 
-    .b24-messenger__subtitle {
+    .b24-feature__subtitle {
       max-width: 780px;
       margin: clamp(14px, 2vw, 22px) auto 0;
       color: #d2e2ff;
@@ -1531,18 +1621,17 @@
       line-height: 1.5;
     }
 
-    .b24-messenger__layout {
+    .b24-feature__layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(420px, 0.85fr);
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.5fr) minmax(380px, 0.9fr);
+      align-items: center;
       gap: clamp(34px, 3.1vw, 44px);
     }
 
-    .b24-messenger__visual {
+    .b24-feature__visual {
       position: relative;
       z-index: 0;
       min-width: 0;
-      height: 100%;
       padding: 1px;
       overflow: hidden;
       border: 1px solid rgba(160, 220, 255, 0.35);
@@ -1557,14 +1646,14 @@
       transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .b24-messenger__visual::before,
-    .b24-messenger__visual::after {
+    .b24-feature__visual::before,
+    .b24-feature__visual::after {
       content: "";
       position: absolute;
       pointer-events: none;
     }
 
-    .b24-messenger__visual::before {
+    .b24-feature__visual::before {
       z-index: 2;
       inset: -20px -14px -30px;
       border-radius: inherit;
@@ -1577,7 +1666,7 @@
       transition: opacity 0.3s ease, filter 0.3s ease;
     }
 
-    .b24-messenger__visual::after {
+    .b24-feature__visual::after {
       z-index: 2;
       inset: 1px;
       border-radius: 23px;
@@ -1589,7 +1678,7 @@
       opacity: 0.78;
     }
 
-    .b24-messenger__visual:hover {
+    .b24-feature__visual:hover {
       border-color: rgba(184, 236, 255, 0.5);
       box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.08),
@@ -1598,2390 +1687,247 @@
         0 24px 80px rgba(0, 0, 0, 0.28);
     }
 
-    .b24-messenger__visual:hover::before {
+    .b24-feature__visual:hover::before {
       opacity: 1;
       filter: blur(16px) saturate(1.08);
     }
 
-    .b24-messenger__image {
+    .b24-feature__image {
       position: relative;
       z-index: 1;
       display: block;
       width: 100%;
       max-width: none;
-      height: 100%;
+      height: auto;
       border-radius: 22px;
-      object-fit: cover;
-      object-position: center;
       filter: saturate(1.02);
     }
 
-    .b24-messenger__content {
+    .b24-feature__points {
+      display: grid;
+      gap: clamp(24px, 2.8vw, 42px);
       min-width: 0;
-      display: grid;
-      gap: 16px;
-    }
-
-    .b24-messenger__cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .b24-messenger__card {
-      position: relative;
-      min-height: 176px;
       margin: 0;
-      padding: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(180, 220, 255, 0.12);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.14) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.032));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        0 16px 40px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(12px) saturate(1.18);
-      -webkit-backdrop-filter: blur(12px) saturate(1.18);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+      padding: 0 clamp(12px, 2.2vw, 34px);
+      text-align: left;
+      list-style: none;
     }
 
-    .b24-messenger__card::before {
+    .b24-feature__point {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 28px;
+    }
+
+    .b24-feature__point::before {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background:
-        linear-gradient(118deg, transparent 0 18%, rgba(255, 255, 255, 0.12) 31%, rgba(104, 228, 255, 0.08) 43%, transparent 60%),
-        radial-gradient(ellipse at 82% 86%, rgba(89, 227, 255, 0.12), transparent 42%);
-      opacity: 0.72;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .b24-messenger__card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(128, 224, 255, 0.3);
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.17) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.04));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        0 24px 58px rgba(0, 8, 31, 0.18);
-    }
-
-    .b24-messenger__card:hover::before {
-      opacity: 0.92;
-      transform: translateX(8px);
-    }
-
-    .b24-messenger__card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .b24-messenger__icon,
-    .b24-messenger__note-icon {
-      position: relative;
-      isolation: isolate;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      overflow: hidden;
-      color: #effcff;
-      border: 1px solid rgba(150, 220, 255, 0.28);
+      top: 0.58em;
+      left: 0;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(110, 220, 255, 0.28), rgba(60, 110, 255, 0.16) 45%, rgba(20, 35, 90, 0.18) 100%),
-        linear-gradient(180deg, rgba(70, 120, 255, 0.22), rgba(20, 35, 90, 0.18));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        0 0 18px rgba(80, 190, 255, 0.18),
-        0 0 36px rgba(70, 160, 255, 0.1),
-        0 14px 34px rgba(4, 22, 72, 0.22);
-      backdrop-filter: blur(10px) saturate(1.18);
-      -webkit-backdrop-filter: blur(10px) saturate(1.18);
+      background: #c7f52b;
+      box-shadow: 0 0 0 5px rgba(199, 245, 43, 0.08);
     }
 
-    .b24-messenger__icon {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 22px;
-    }
-
-    .b24-messenger__icon::before,
-    .b24-messenger__note-icon::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      border-radius: inherit;
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.38), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(37, 218, 255, 0.42), transparent 58%),
-        linear-gradient(135deg, rgba(34, 214, 255, 0.32), rgba(75, 95, 255, 0.12) 58%, rgba(12, 26, 72, 0.24));
-      opacity: 0.92;
-      mix-blend-mode: screen;
-    }
-
-    .b24-messenger__icon::after,
-    .b24-messenger__note-icon::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      z-index: -1;
-      border-radius: inherit;
-      background: radial-gradient(circle, rgba(37, 226, 255, 0.3), transparent 70%);
-      filter: blur(8px);
-      opacity: 0.72;
-    }
-
-    .b24-messenger__icon svg,
-    .b24-messenger__note-icon svg {
-      position: relative;
-      z-index: 1;
-      width: 25px;
-      height: 25px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter:
-        drop-shadow(0 0 5px rgba(121, 232, 255, 0.55))
-        drop-shadow(0 0 12px rgba(61, 170, 255, 0.32));
-    }
-
-    .b24-messenger__card-title {
+    .b24-feature__point-title {
       margin: 0;
       color: #ffffff;
-      font-size: 19px;
+      font-size: clamp(18px, 1.35vw, 21px);
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
+      line-height: 1.24;
+      letter-spacing: -0.018em;
     }
 
-    .b24-messenger__card-text {
-      margin: 9px 0 0;
+    .b24-feature__point-text {
+      margin: 7px 0 0;
       color: #c9daf6;
-      font-size: 15px;
-      line-height: 1.48;
+      font-size: clamp(15px, 1.08vw, 17px);
+      font-weight: 400;
+      line-height: 1.52;
     }
 
-    .b24-messenger__note {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      margin: 0;
-      padding: 18px;
-      border: 1px solid rgba(120, 230, 255, 0.18);
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(80, 220, 255, 0.08));
-      box-shadow:
-        0 16px 44px rgba(0, 0, 0, 0.14),
-        0 0 28px rgba(80, 220, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .b24-feature__note {
+      margin: 36px auto 0;
+      max-width: 860px;
+      text-align: center;
+      text-wrap: balance;
+      font-size: clamp(15px, 1.08vw, 17px);
+      line-height: 1.52;
+      color: #c9daf6;
     }
 
-    .b24-messenger__note-icon {
-      width: 56px;
-      height: 56px;
-      color: #f0fffb;
-      border-color: rgba(130, 255, 220, 0.36);
-      background:
-        radial-gradient(circle at 30% 30%, rgba(120, 255, 210, 0.35), rgba(25, 190, 170, 0.26) 45%, rgba(10, 80, 100, 0.22) 100%),
-        linear-gradient(180deg, rgba(70, 230, 200, 0.26), rgba(15, 90, 110, 0.2));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-        0 0 22px rgba(60, 255, 210, 0.28),
-        0 0 48px rgba(20, 210, 180, 0.16),
-        0 14px 34px rgba(4, 50, 58, 0.24);
-    }
-
-    .b24-messenger__note-icon::before {
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.42), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(67, 255, 209, 0.48), transparent 58%),
-        linear-gradient(135deg, rgba(38, 240, 205, 0.36), rgba(32, 186, 170, 0.16) 58%, rgba(9, 68, 84, 0.24));
-    }
-
-    .b24-messenger__note-icon::after {
-      background: radial-gradient(circle, rgba(67, 255, 209, 0.34), transparent 70%);
-    }
-
-    .b24-messenger__note-icon svg {
-      filter:
-        drop-shadow(0 0 5px rgba(142, 255, 223, 0.62))
-        drop-shadow(0 0 14px rgba(40, 230, 198, 0.36));
-    }
-
-    .b24-messenger__note p {
-      margin: 0;
-      color: #e1ecff;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.45;
-    }
-
-    .b24-messenger__actions {
+    .b24-feature__actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: clamp(34px, 3.4vw, 44px) auto 0;
+      margin: clamp(52px, calc(3.4vw + 18px), 62px) auto 0;
     }
 
-    .b24-messenger__btn {
-      position: relative;
-      isolation: isolate;
+    .b24-feature__btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: clamp(64px, 4.9vw, 72px);
-      padding: 0 clamp(52px, 4.9vw, 72px);
-      overflow: hidden;
-      border: 1px solid rgba(223, 255, 122, 0.68);
-      border-radius: 999px;
-      color: #07180a;
-      text-decoration: none;
-      font-size: clamp(22px, 1.85vw, 27px);
-      font-weight: 800;
+      min-width: 226px;
+      min-height: 62px;
+      padding: 18px 44px;
+      border-radius: 14px;
+      color: #112200;
+      background: #c7f52b;
+      box-shadow:
+        0 0 0 1px rgba(220, 255, 120, 0.34),
+        0 0 26px rgba(190, 255, 40, 0.34),
+        0 18px 42px rgba(164, 220, 32, 0.42);
+      font-size: 18px;
+      font-weight: 700;
       line-height: 1;
-      letter-spacing: -0.012em;
-      text-align: center;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
-      background: linear-gradient(135deg, #e7ff63 0%, #b8ff3d 42%, #64f44f 100%);
-      box-shadow:
-        0 0 0 1px rgba(230, 255, 126, 0.2),
-        0 0 26px rgba(176, 255, 58, 0.46),
-        0 0 58px rgba(103, 255, 86, 0.32),
-        0 18px 46px rgba(24, 86, 15, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.64),
-        inset 0 -14px 28px rgba(48, 178, 28, 0.2);
+      text-decoration: none;
+      cursor: pointer;
+      transform: translateY(0) scale(1);
       transition:
-        box-shadow 0.32s ease,
-        transform 0.32s ease,
-        filter 0.32s ease,
-        border-color 0.32s ease;
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
     }
 
-    .b24-messenger__btn::before,
-    .b24-messenger__btn::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .b24-messenger__btn::before {
-      z-index: 0;
-      inset: 1px;
-      background:
-        radial-gradient(ellipse at 28% 0%, rgba(255, 255, 255, 0.54), transparent 34%),
-        linear-gradient(105deg, transparent 0 26%, rgba(255, 255, 255, 0.34) 42%, transparent 58%);
-      opacity: 0.72;
-      mix-blend-mode: screen;
-    }
-
-    .b24-messenger__btn::after {
-      z-index: -1;
-      inset: -10px;
-      background: radial-gradient(ellipse, rgba(174, 255, 53, 0.5), transparent 68%);
-      filter: blur(14px);
-      opacity: 0.74;
-      transition: opacity 0.32s ease, filter 0.32s ease;
-    }
-
-    .b24-messenger__btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(239, 255, 151, 0.86);
-      filter: brightness(1.05) saturate(1.08);
+    .b24-feature__btn:hover,
+    .b24-feature__btn:focus-visible {
+      color: #112200;
+      background-color: #d2ff3a;
+      text-decoration: none;
+      transform: translateY(-2px) scale(1.02);
       box-shadow:
-        0 0 0 1px rgba(230, 255, 126, 0.26),
-        0 0 34px rgba(190, 255, 55, 0.58),
-        0 0 76px rgba(103, 255, 86, 0.42),
-        0 21px 52px rgba(24, 86, 15, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        inset 0 -14px 28px rgba(48, 178, 28, 0.16);
+        0 0 0 1px rgba(226, 255, 136, 0.46),
+        0 0 34px rgba(202, 255, 54, 0.48),
+        0 22px 50px rgba(174, 230, 36, 0.48);
     }
 
-    .b24-messenger__btn:hover::after {
-      opacity: 0.96;
-      filter: blur(16px);
+    .b24-feature__btn:focus-visible {
+      outline: 2px solid rgba(236, 255, 164, 0.72);
+      outline-offset: 4px;
     }
 
-    .b24-messenger__btn:active {
-      transform: translateY(0) scale(0.99);
-      filter: brightness(0.99) saturate(1.03);
+    .b24-feature__btn:visited,
+    .b24-feature__btn:focus,
+    .b24-feature__btn:active {
+      text-decoration: none;
+    }
+
+    .b24-feature__btn:active {
+      color: #112200;
+      background-color: #c7f52b;
+      transform: translateY(0) scale(1);
       box-shadow:
-        0 0 0 1px rgba(230, 255, 126, 0.18),
-        0 0 22px rgba(176, 255, 58, 0.36),
-        0 14px 34px rgba(24, 86, 15, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 8px 18px rgba(48, 178, 28, 0.22);
+        0 0 0 1px rgba(220, 255, 120, 0.34),
+        0 0 24px rgba(190, 255, 40, 0.34),
+        0 14px 34px rgba(164, 220, 32, 0.34);
     }
 
-    .b24-messenger__btn:focus-visible {
-      outline: none;
-      border-color: rgba(247, 255, 190, 0.94);
-      box-shadow:
-        0 0 0 3px rgba(203, 255, 75, 0.34),
-        0 0 32px rgba(190, 255, 55, 0.58),
-        0 0 70px rgba(103, 255, 86, 0.36),
-        0 18px 46px rgba(24, 86, 15, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.64);
+    @keyframes b24-feature-eyebrow-aurora {
+      0%, 100% { background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center; opacity: 0.9; }
+      34% { background-position: center, center, 62% 24%, 30% 78%, 68% 58%, 22% 48%, 52% 38%, center; opacity: 1; }
+      68% { background-position: center, center, 86% 30%, 42% 72%, 58% 68%, 115% 52%, -45% 46%, center; opacity: 0.94; }
     }
 
-    .b24-messenger__btn--primary {
-      color: #07180a;
+    @keyframes b24-feature-eyebrow-border {
+      0%, 100% { background-position: 0% 50%; opacity: 0.84; }
+      46% { background-position: 100% 50%; opacity: 1; }
+      72% { background-position: 54% 50%; opacity: 0.9; }
     }
 
-    .b24-messenger__btn--primary:hover,
-    .b24-messenger__btn--primary:active {
-      color: #07180a;
+    @media (min-width: 1101px) {
+      .b24-feature--text-first .b24-feature__layout {
+        grid-template-columns: minmax(380px, 0.9fr) minmax(0, 1.5fr);
+      }
+
+      .b24-feature--text-first .b24-feature__visual {
+        order: 1;
+      }
     }
 
     @media (max-width: 1100px) {
-      .b24-messenger__layout {
-        grid-template-columns: 1fr;
-        align-items: start;
+      .b24-feature__layout {
+        grid-template-columns: minmax(0, 1fr);
         gap: 34px;
       }
 
-      .b24-messenger__visual {
-        width: min(100%, 900px);
-        height: auto;
-        margin: 0 auto;
-      }
-
-      .b24-messenger__image {
-        height: auto;
-        object-fit: contain;
-      }
-
-      .b24-messenger__content {
+      .b24-feature__visual,
+      .b24-feature__points {
         width: min(100%, 900px);
         margin: 0 auto;
       }
 
-      .b24-messenger__card {
-        min-height: 180px;
+      .b24-feature__points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 6px;
       }
     }
 
     @media (max-width: 640px) {
-      .b24-messenger {
+      .b24-feature {
         padding: 42px 20px 64px;
       }
 
-      .b24-messenger__header {
+      .b24-feature__header {
         margin-bottom: 30px;
       }
 
-      .b24-messenger__eyebrow {
+      .b24-feature__eyebrow {
+        min-height: 46px;
         margin-bottom: 14px;
+        padding: 12px 18px;
         font-size: 15px;
+        line-height: 1.2;
       }
 
-      .b24-messenger__title {
+      .b24-feature__points {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .b24-feature__title {
         font-size: clamp(29px, 9vw, 40px);
         letter-spacing: -0.028em;
       }
 
-      .b24-messenger__subtitle {
+      .b24-feature__subtitle {
         font-size: 16px;
       }
 
-      .b24-messenger__layout {
+      .b24-feature__layout {
         gap: 28px;
       }
 
-      .b24-messenger__visual {
+      .b24-feature__visual {
         border-radius: 18px;
       }
 
-      .b24-messenger__visual::after {
+      .b24-feature__visual::after {
         border-radius: 17px;
       }
 
-      .b24-messenger__image {
+      .b24-feature__image {
         border-radius: 16px;
       }
 
-      .b24-messenger__cards {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .b24-messenger__card {
-        min-height: 0;
-        padding: 20px;
-        border-radius: 20px;
-      }
-
-      .b24-messenger__icon {
-        width: 52px;
-        height: 52px;
-        margin-bottom: 18px;
-      }
-
-      .b24-messenger__note {
-        align-items: flex-start;
-        padding: 16px;
-      }
-
-      .b24-messenger__note-icon {
-        width: 52px;
-        height: 52px;
-      }
-
-      .b24-messenger__actions {
+      .b24-feature__actions {
         width: min(100%, 360px);
         margin-top: 34px;
       }
 
-      .b24-messenger__btn {
+      .b24-feature__btn {
         width: 100%;
-        padding-inline: 12px;
-        font-size: clamp(19px, 5.7vw, 22px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .b24-messenger__btn::before,
-      .b24-messenger__btn::after {
-        animation: none;
-      }
-
-      .b24-messenger__card {
-        transition: none;
-      }
-    }
-
-    /* 3_calls.html */
-    .b24-calls {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      margin: 0;
-      padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px) clamp(56px, 8vw, 112px);
-      overflow: hidden;
-      color: #ffffff;
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
-
-    .b24-calls::before,
-    .b24-calls::after {
-      content: none !important;
-    }
-
-    .b24-calls__glow {
-      position: absolute;
-      z-index: -1;
-      display: block;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(80px);
-      opacity: 0.2;
-    }
-
-    .b24-calls__glow--left {
-      width: 360px;
-      height: 360px;
-      top: 28%;
-      left: -250px;
-      background: #26a9ff;
-    }
-
-    .b24-calls__glow--right {
-      width: 320px;
-      height: 320px;
-      right: -220px;
-      bottom: 6%;
-      background: #796cff;
-    }
-
-    .b24-calls__container {
-      width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    .b24-calls__header {
-      max-width: 900px;
-      margin: 0 auto clamp(34px, 5vw, 64px);
-      text-align: center;
-    }
-
-    .b24-calls__eyebrow {
-      position: relative;
-      z-index: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 55px;
-      margin: 0 0 18px;
-      padding: 17px 44px;
-      overflow: hidden;
-      border: 1px solid rgba(181, 245, 255, 0.42);
-      border-radius: 999px;
-      color: #ffffff;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.26) 0 9%, transparent 34%),
-        radial-gradient(ellipse at 88% 78%, rgba(115, 99, 255, 0.2) 0 12%, transparent 38%),
-        linear-gradient(117deg, rgba(3, 10, 31, 0.88) 0%, rgba(6, 23, 62, 0.82) 32%, rgba(12, 45, 86, 0.78) 56%, rgba(6, 19, 54, 0.86) 100%);
-      box-shadow:
-        0 0 0 1px rgba(140, 236, 255, 0.16),
-        0 0 28px rgba(80, 226, 255, 0.24),
-        0 0 58px rgba(26, 217, 180, 0.22),
-        0 0 82px rgba(125, 105, 255, 0.18),
-        0 18px 54px rgba(3, 17, 55, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.54),
-        inset 0 -1px 0 rgba(137, 238, 255, 0.18),
-        inset 0 0 26px rgba(96, 232, 255, 0.18),
-        inset 0 -18px 34px rgba(1, 7, 28, 0.42);
-      backdrop-filter: blur(20px) saturate(1.35);
-      -webkit-backdrop-filter: blur(20px) saturate(1.35);
-      font-size: clamp(17px, 1.42vw, 20px);
-      font-weight: 650;
-      line-height: 1;
-      letter-spacing: 0.18px;
-      text-shadow: 0 1px 1px rgba(0, 8, 28, 0.48);
-      transition: box-shadow 0.55s ease, border-color 0.55s ease, filter 0.55s ease;
-    }
-
-    .b24-calls__eyebrow::before,
-    .b24-calls__eyebrow::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .b24-calls__eyebrow::before {
-      z-index: 0;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 12% 56%, rgba(255, 255, 255, 0.32) 0 1px, rgba(114, 241, 255, 0.42) 2px, transparent 11px),
-        radial-gradient(ellipse at 91% 47%, rgba(255, 255, 255, 0.26) 0 1px, rgba(72, 236, 198, 0.4) 2px, transparent 12px),
-        radial-gradient(ellipse at 76% 23%, rgba(0, 255, 190, 0.36) 0 3%, transparent 20%),
-        radial-gradient(ellipse at 31% 80%, rgba(37, 232, 184, 0.3) 0 5%, transparent 28%),
-        radial-gradient(ellipse at 65% 72%, rgba(97, 106, 255, 0.26) 0 8%, transparent 36%),
-        linear-gradient(104deg, transparent 0 12%, rgba(44, 237, 255, 0.1) 21%, rgba(53, 255, 206, 0.34) 31%, rgba(42, 225, 255, 0.2) 42%, transparent 56%),
-        linear-gradient(76deg, transparent 5%, rgba(8, 186, 166, 0.18) 26%, rgba(75, 255, 213, 0.3) 42%, rgba(120, 115, 255, 0.16) 63%, transparent 84%),
-        linear-gradient(136deg, rgba(6, 17, 52, 0.18), rgba(3, 42, 74, 0.34) 42%, rgba(2, 22, 56, 0.2));
-      background-size: auto, auto, 120% 130%, 140% 140%, 150% 150%, 220% 120%, 240% 140%, 100% 100%;
-      background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center;
-      opacity: 0.96;
-      mix-blend-mode: screen;
-      filter: saturate(1.18) blur(0.15px);
-      animation: b24-calls-eyebrow-aurora 10.8s ease-in-out infinite;
-      transition: opacity 0.55s ease, filter 0.55s ease;
-    }
-
-    .b24-calls__eyebrow::after {
-      z-index: 1;
-      inset: -1px;
-      padding: 1px;
-      background: linear-gradient(112deg, rgba(179, 247, 255, 0.85), rgba(78, 232, 255, 0.76) 20%, rgba(54, 244, 203, 0.82) 39%, rgba(134, 117, 255, 0.68) 62%, rgba(157, 218, 255, 0.76) 82%, rgba(229, 253, 255, 0.82));
-      background-size: 260% 260%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 0 14px rgba(71, 228, 255, 0.3), 0 0 22px rgba(42, 235, 196, 0.18);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: b24-calls-eyebrow-border 9.6s ease-in-out infinite;
-      transition: filter 0.55s ease, opacity 0.55s ease;
-    }
-
-    .b24-calls__eyebrow:hover {
-      border-color: rgba(193, 251, 255, 0.58);
-      filter: brightness(1.06) saturate(1.12);
-      box-shadow: 0 0 0 1px rgba(167, 247, 255, 0.24), 0 0 34px rgba(74, 232, 255, 0.34), 0 0 70px rgba(28, 238, 195, 0.3), 0 0 96px rgba(135, 113, 255, 0.24), 0 20px 60px rgba(3, 24, 68, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(153, 246, 255, 0.24), inset 0 0 34px rgba(94, 238, 255, 0.25), inset 0 0 46px rgba(46, 241, 198, 0.16), inset 0 -18px 34px rgba(1, 7, 28, 0.36);
-    }
-
-    .b24-calls__eyebrow:hover::before {
-      opacity: 1;
-      filter: saturate(1.3) brightness(1.12) blur(0.12px);
-      animation-duration: 8s;
-    }
-
-    .b24-calls__eyebrow:hover::after {
-      opacity: 1;
-      filter: drop-shadow(0 0 12px rgba(96, 236, 255, 0.42)) drop-shadow(0 0 18px rgba(50, 240, 198, 0.28));
-      animation-duration: 5.8s;
-    }
-
-    .b24-calls__eyebrow-text {
-      position: relative;
-      z-index: 2;
-      color: #ffffff;
-    }
-
-    .b24-calls__title {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      color: #ffffff;
-      font-size: clamp(36px, 2.8vw, 48px);
-      font-weight: 600;
-      line-height: 1.12;
-      text-align: center;
-      letter-spacing: -0.035em;
-    }
-
-    .b24-calls__subtitle {
-      max-width: 780px;
-      margin: clamp(14px, 2vw, 22px) auto 0;
-      color: #d2e2ff;
-      font-size: clamp(17px, 1.7vw, 23px);
-      line-height: 1.5;
-    }
-
-    .b24-calls__layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(420px, 0.85fr);
-      align-items: stretch;
-      gap: clamp(34px, 3.1vw, 44px);
-    }
-
-    .b24-calls__visual {
-      position: relative;
-      z-index: 0;
-      min-width: 0;
-      height: 100%;
-      padding: 1px;
-      overflow: hidden;
-      border: 1px solid rgba(160, 220, 255, 0.35);
-      border-radius: 24px;
-      background:
-        linear-gradient(rgba(4, 12, 38, 0.72), rgba(4, 12, 38, 0.72)) padding-box,
-        linear-gradient(135deg, rgba(120, 220, 255, 0.45), rgba(120, 90, 255, 0.22), rgba(80, 240, 220, 0.32)) border-box;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06),
-        0 0 28px rgba(80, 200, 255, 0.18),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .b24-calls__visual::before,
-    .b24-calls__visual::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-    }
-
-    .b24-calls__visual::before {
-      z-index: 2;
-      inset: -20px -14px -30px;
-      border-radius: inherit;
-      background:
-        radial-gradient(ellipse at 20% 100%, rgba(61, 235, 214, 0.18), transparent 48%),
-        radial-gradient(ellipse at 88% 100%, rgba(93, 202, 255, 0.22), transparent 46%),
-        radial-gradient(ellipse at 76% 8%, rgba(132, 104, 255, 0.15), transparent 42%);
-      filter: blur(18px);
-      opacity: 0.86;
-      transition: opacity 0.3s ease, filter 0.3s ease;
-    }
-
-    .b24-calls__visual::after {
-      z-index: 2;
-      inset: 1px;
-      border-radius: 23px;
-      background:
-        linear-gradient(180deg, transparent 68%, rgba(59, 229, 216, 0.16) 100%),
-        radial-gradient(ellipse at 12% 100%, rgba(85, 238, 224, 0.24), transparent 34%),
-        radial-gradient(ellipse at 92% 100%, rgba(80, 200, 255, 0.22), transparent 36%);
-      mix-blend-mode: screen;
-      opacity: 0.78;
-    }
-
-    .b24-calls__visual:hover {
-      border-color: rgba(184, 236, 255, 0.5);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.08),
-        0 0 36px rgba(80, 210, 255, 0.26),
-        0 0 58px rgba(83, 238, 219, 0.12),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-    }
-
-    .b24-calls__visual:hover::before {
-      opacity: 1;
-      filter: blur(16px) saturate(1.08);
-    }
-
-    .b24-calls__image {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      border-radius: 22px;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(1.02);
-    }
-
-    .b24-calls__content {
-      min-width: 0;
-      display: grid;
-      gap: 16px;
-    }
-
-    .b24-calls__cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .b24-calls__card {
-      position: relative;
-      min-height: 176px;
-      margin: 0;
-      padding: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(180, 220, 255, 0.12);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.14) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.032));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        0 16px 40px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(12px) saturate(1.18);
-      -webkit-backdrop-filter: blur(12px) saturate(1.18);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-    }
-
-    .b24-calls__card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background:
-        linear-gradient(118deg, transparent 0 18%, rgba(255, 255, 255, 0.12) 31%, rgba(104, 228, 255, 0.08) 43%, transparent 60%),
-        radial-gradient(ellipse at 82% 86%, rgba(89, 227, 255, 0.12), transparent 42%);
-      opacity: 0.72;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .b24-calls__card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(128, 224, 255, 0.3);
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.17) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.04));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        0 24px 58px rgba(0, 8, 31, 0.18);
-    }
-
-    .b24-calls__card:hover::before {
-      opacity: 0.92;
-      transform: translateX(8px);
-    }
-
-    .b24-calls__card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .b24-calls__icon {
-      position: relative;
-      isolation: isolate;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      width: 56px;
-      height: 56px;
-      margin-bottom: 22px;
-      overflow: hidden;
-      color: #effcff;
-      border: 1px solid rgba(150, 220, 255, 0.28);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(110, 220, 255, 0.28), rgba(60, 110, 255, 0.16) 45%, rgba(20, 35, 90, 0.18) 100%),
-        linear-gradient(180deg, rgba(70, 120, 255, 0.22), rgba(20, 35, 90, 0.18));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        0 0 18px rgba(80, 190, 255, 0.18),
-        0 0 36px rgba(70, 160, 255, 0.1),
-        0 14px 34px rgba(4, 22, 72, 0.22);
-      backdrop-filter: blur(10px) saturate(1.18);
-      -webkit-backdrop-filter: blur(10px) saturate(1.18);
-      font-size: 24px;
-      line-height: 1;
-    }
-
-    .b24-calls__icon::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      border-radius: inherit;
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.38), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(37, 218, 255, 0.42), transparent 58%),
-        linear-gradient(135deg, rgba(34, 214, 255, 0.32), rgba(75, 95, 255, 0.12) 58%, rgba(12, 26, 72, 0.24));
-      opacity: 0.92;
-      mix-blend-mode: screen;
-    }
-
-    .b24-calls__icon::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      z-index: -1;
-      border-radius: inherit;
-      background: radial-gradient(circle, rgba(37, 226, 255, 0.3), transparent 70%);
-      filter: blur(8px);
-      opacity: 0.72;
-    }
-
-    .b24-calls__icon svg {
-      position: relative;
-      z-index: 1;
-      width: 25px;
-      height: 25px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter:
-        drop-shadow(0 0 5px rgba(121, 232, 255, 0.55))
-        drop-shadow(0 0 12px rgba(61, 170, 255, 0.32));
-    }
-
-    .b24-calls__card-title {
-      margin: 0;
-      color: #ffffff;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .b24-calls__card-text {
-      margin: 9px 0 0;
-      color: #c9daf6;
-      font-size: 15px;
-      line-height: 1.48;
-    }
-
-    .b24-calls__actions {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      max-width: 100%;
-      margin: clamp(34px, 3.4vw, 44px) auto 0;
-    }
-
-    .b24-calls__actions::before {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      width: min(330px, 86vw);
-      height: 96px;
-      border-radius: 999px;
-      background: radial-gradient(ellipse, rgba(199, 245, 43, 0.38) 0%, rgba(220, 255, 63, 0.18) 42%, transparent 72%);
-      filter: blur(30px);
-      opacity: 0.72;
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
-    }
-
-    .b24-calls__actions:hover::before {
-      opacity: 0.88;
-      filter: blur(34px);
-      transform: scale(1.04);
-    }
-
-    .b24-calls__button {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 60px;
-      padding: 0 54px;
-      border-radius: 18px;
-      color: #112200;
-      background: linear-gradient(135deg, #dcff3f 0%, #c7f52b 45%, #aef01c 100%);
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.44),
-        0 0 26px rgba(199, 245, 43, 0.38),
-        0 16px 38px rgba(130, 190, 20, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1;
-      text-align: center;
-      text-decoration: none;
-      white-space: nowrap;
-      transition:
-        background 0.28s ease,
-        box-shadow 0.28s ease,
-        transform 0.28s ease,
-        color 0.28s ease;
-    }
-
-    .b24-calls__button-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      width: 18px;
-      height: 18px;
-      line-height: 1;
-      transition: transform 0.28s ease;
-    }
-
-    .b24-calls__button-arrow svg {
-      display: block;
-      width: 18px;
-      height: 18px;
-      overflow: visible;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .b24-calls__button:hover {
-      color: #142100;
-      box-shadow:
-        0 0 0 1px rgba(229, 255, 141, 0.6),
-        0 0 34px rgba(199, 245, 43, 0.5),
-        0 18px 42px rgba(130, 190, 20, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transform: translateY(-2px);
-    }
-
-    .b24-calls__button:hover .b24-calls__button-arrow {
-      transform: translateX(3px);
-    }
-
-    .b24-calls__button:active {
-      color: #142100;
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.4),
-        0 0 22px rgba(199, 245, 43, 0.34),
-        0 10px 26px rgba(130, 190, 20, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
-      transform: translateY(0);
-    }
-
-    .b24-calls__button:focus-visible {
-      outline: none;
-      box-shadow:
-        0 0 0 3px rgba(122, 232, 255, 0.38),
-        0 0 0 6px rgba(199, 245, 43, 0.24),
-        0 0 36px rgba(199, 245, 43, 0.5),
-        0 16px 38px rgba(130, 190, 20, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    @keyframes b24-calls-eyebrow-aurora {
-      0%, 100% { background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center; opacity: 0.9; }
-      34% { background-position: center, center, 62% 24%, 30% 78%, 68% 58%, 22% 48%, 52% 38%, center; opacity: 1; }
-      68% { background-position: center, center, 86% 30%, 42% 72%, 58% 68%, 115% 52%, -45% 46%, center; opacity: 0.94; }
-    }
-
-    @keyframes b24-calls-eyebrow-border {
-      0%, 100% { background-position: 0% 50%; opacity: 0.84; }
-      46% { background-position: 100% 50%; opacity: 1; }
-      72% { background-position: 54% 50%; opacity: 0.9; }
-    }
-
-    @media (max-width: 1100px) {
-      .b24-calls__layout {
-        grid-template-columns: 1fr;
-        align-items: start;
-        gap: 34px;
-      }
-
-      .b24-calls__visual {
-        width: min(100%, 900px);
-        height: auto;
-        margin: 0 auto;
-      }
-
-      .b24-calls__image {
-        height: auto;
-        object-fit: contain;
-      }
-
-      .b24-calls__content {
-        width: min(100%, 900px);
-        margin: 0 auto;
-      }
-
-      .b24-calls__card {
-        min-height: 180px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .b24-calls {
-        padding: 42px 20px 64px;
-      }
-
-      .b24-calls__header {
-        margin-bottom: 30px;
-      }
-
-      .b24-calls__eyebrow {
-        min-height: 46px;
-        margin-bottom: 14px;
-        padding: 14px 28px;
-        font-size: 15px;
-      }
-
-      .b24-calls__title {
-        font-size: clamp(29px, 9vw, 40px);
-        letter-spacing: -0.028em;
-      }
-
-      .b24-calls__subtitle {
-        font-size: 16px;
-      }
-
-      .b24-calls__layout {
-        gap: 28px;
-      }
-
-      .b24-calls__visual {
-        border-radius: 18px;
-      }
-
-      .b24-calls__visual::after {
-        border-radius: 17px;
-      }
-
-      .b24-calls__image {
-        border-radius: 16px;
-      }
-
-      .b24-calls__cards {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .b24-calls__card {
-        min-height: 0;
-        padding: 20px;
-        border-radius: 20px;
-      }
-
-      .b24-calls__icon {
-        width: 52px;
-        height: 52px;
-        margin-bottom: 18px;
-      }
-
-      .b24-calls__actions {
-        width: min(100%, 360px);
-      }
-
-      .b24-calls__button {
-        width: 100%;
+        min-width: 210px;
         min-height: 58px;
-        padding: 0 32px;
-        border-radius: 18px;
-        font-size: 18px;
+        padding: 16px 34px;
+        font-size: 17px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .b24-calls__eyebrow::before,
-      .b24-calls__eyebrow::after {
+      .b24-feature__eyebrow::before,
+      .b24-feature__eyebrow::after {
         animation: none;
-      }
-
-      .b24-calls__card {
-        transition: none;
-      }
-    }
-
-    /* 4_guests.html */
-    .b24-guests {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      margin: 0;
-      padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px) clamp(56px, 8vw, 112px);
-      overflow: hidden;
-      color: #ffffff;
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-    }
-
-    .b24-guests__glow {
-      position: absolute;
-      z-index: -1;
-      display: block;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(80px);
-      opacity: 0.2;
-    }
-
-    .b24-guests__glow--left {
-      width: 360px;
-      height: 360px;
-      top: 28%;
-      left: -250px;
-      background: #26a9ff;
-    }
-
-    .b24-guests__glow--right {
-      width: 320px;
-      height: 320px;
-      right: -220px;
-      bottom: 6%;
-      background: #796cff;
-    }
-
-    .b24-guests__container {
-      width: 100%;
-      max-width: 1480px;
-      margin: 0 auto;
-    }
-
-    .b24-guests__header {
-      max-width: 900px;
-      margin: 0 auto clamp(34px, 5vw, 64px);
-      text-align: center;
-    }
-
-    .b24-guests__eyebrow {
-      position: relative;
-      z-index: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 55px;
-      margin: 0 0 18px;
-      padding: 17px 44px;
-      overflow: hidden;
-      border: 1px solid rgba(181, 245, 255, 0.42);
-      border-radius: 999px;
-      color: #ffffff;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.26) 0 9%, transparent 34%),
-        radial-gradient(ellipse at 88% 78%, rgba(115, 99, 255, 0.2) 0 12%, transparent 38%),
-        linear-gradient(117deg, rgba(3, 10, 31, 0.88) 0%, rgba(6, 23, 62, 0.82) 32%, rgba(12, 45, 86, 0.78) 56%, rgba(6, 19, 54, 0.86) 100%);
-      box-shadow:
-        0 0 0 1px rgba(140, 236, 255, 0.16),
-        0 0 28px rgba(80, 226, 255, 0.24),
-        0 0 58px rgba(26, 217, 180, 0.22),
-        0 0 82px rgba(125, 105, 255, 0.18),
-        0 18px 54px rgba(3, 17, 55, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.54),
-        inset 0 -1px 0 rgba(137, 238, 255, 0.18),
-        inset 0 0 26px rgba(96, 232, 255, 0.18),
-        inset 0 -18px 34px rgba(1, 7, 28, 0.42);
-      backdrop-filter: blur(20px) saturate(1.35);
-      -webkit-backdrop-filter: blur(20px) saturate(1.35);
-      font-size: clamp(17px, 1.42vw, 20px);
-      font-weight: 650;
-      line-height: 1;
-      letter-spacing: 0.18px;
-      text-shadow: 0 1px 1px rgba(0, 8, 28, 0.48);
-      transition: box-shadow 0.55s ease, border-color 0.55s ease, filter 0.55s ease;
-    }
-
-    .b24-guests__eyebrow::before,
-    .b24-guests__eyebrow::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .b24-guests__eyebrow::before {
-      z-index: 0;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 12% 56%, rgba(255, 255, 255, 0.32) 0 1px, rgba(114, 241, 255, 0.42) 2px, transparent 11px),
-        radial-gradient(ellipse at 91% 47%, rgba(255, 255, 255, 0.26) 0 1px, rgba(72, 236, 198, 0.4) 2px, transparent 12px),
-        radial-gradient(ellipse at 76% 23%, rgba(0, 255, 190, 0.36) 0 3%, transparent 20%),
-        radial-gradient(ellipse at 31% 80%, rgba(37, 232, 184, 0.3) 0 5%, transparent 28%),
-        radial-gradient(ellipse at 65% 72%, rgba(97, 106, 255, 0.26) 0 8%, transparent 36%),
-        linear-gradient(104deg, transparent 0 12%, rgba(44, 237, 255, 0.1) 21%, rgba(53, 255, 206, 0.34) 31%, rgba(42, 225, 255, 0.2) 42%, transparent 56%),
-        linear-gradient(76deg, transparent 5%, rgba(8, 186, 166, 0.18) 26%, rgba(75, 255, 213, 0.3) 42%, rgba(120, 115, 255, 0.16) 63%, transparent 84%),
-        linear-gradient(136deg, rgba(6, 17, 52, 0.18), rgba(3, 42, 74, 0.34) 42%, rgba(2, 22, 56, 0.2));
-      background-size: auto, auto, 120% 130%, 140% 140%, 150% 150%, 220% 120%, 240% 140%, 100% 100%;
-      background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center;
-      opacity: 0.96;
-      mix-blend-mode: screen;
-      filter: saturate(1.18) blur(0.15px);
-      animation: b24-guests-eyebrow-aurora 10.8s ease-in-out infinite;
-      transition: opacity 0.55s ease, filter 0.55s ease;
-    }
-
-    .b24-guests__eyebrow::after {
-      z-index: 1;
-      inset: -1px;
-      padding: 1px;
-      background: linear-gradient(112deg, rgba(179, 247, 255, 0.85), rgba(78, 232, 255, 0.76) 20%, rgba(54, 244, 203, 0.82) 39%, rgba(134, 117, 255, 0.68) 62%, rgba(157, 218, 255, 0.76) 82%, rgba(229, 253, 255, 0.82));
-      background-size: 260% 260%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 0 14px rgba(71, 228, 255, 0.3), 0 0 22px rgba(42, 235, 196, 0.18);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: b24-guests-eyebrow-border 9.6s ease-in-out infinite;
-      transition: filter 0.55s ease, opacity 0.55s ease;
-    }
-
-    .b24-guests__eyebrow:hover {
-      border-color: rgba(193, 251, 255, 0.58);
-      filter: brightness(1.06) saturate(1.12);
-      box-shadow: 0 0 0 1px rgba(167, 247, 255, 0.24), 0 0 34px rgba(74, 232, 255, 0.34), 0 0 70px rgba(28, 238, 195, 0.3), 0 0 96px rgba(135, 113, 255, 0.24), 0 20px 60px rgba(3, 24, 68, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(153, 246, 255, 0.24), inset 0 0 34px rgba(94, 238, 255, 0.25), inset 0 0 46px rgba(46, 241, 198, 0.16), inset 0 -18px 34px rgba(1, 7, 28, 0.36);
-    }
-
-    .b24-guests__eyebrow:hover::before {
-      opacity: 1;
-      filter: saturate(1.3) brightness(1.12) blur(0.12px);
-      animation-duration: 8s;
-    }
-
-    .b24-guests__eyebrow:hover::after {
-      opacity: 1;
-      filter: drop-shadow(0 0 12px rgba(96, 236, 255, 0.42)) drop-shadow(0 0 18px rgba(50, 240, 198, 0.28));
-      animation-duration: 5.8s;
-    }
-
-    .b24-guests__eyebrow-text {
-      position: relative;
-      z-index: 2;
-      color: #ffffff;
-    }
-
-    .b24-guests__title {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      color: #ffffff;
-      font-size: clamp(36px, 2.8vw, 48px);
-      font-weight: 600;
-      line-height: 1.12;
-      text-align: center;
-      letter-spacing: -0.035em;
-    }
-
-    .b24-guests__subtitle {
-      max-width: 780px;
-      margin: clamp(14px, 2vw, 22px) auto 0;
-      color: #d2e2ff;
-      font-size: clamp(17px, 1.7vw, 23px);
-      line-height: 1.5;
-    }
-
-    .b24-guests__layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(420px, 0.85fr);
-      align-items: stretch;
-      gap: clamp(34px, 3.4vw, 48px);
-    }
-
-    .b24-guests__visual {
-      position: relative;
-      z-index: 0;
-      min-width: 0;
-      height: 100%;
-      padding: 1px;
-      overflow: hidden;
-      border: 1px solid rgba(160, 220, 255, 0.35);
-      border-radius: 24px;
-      background:
-        linear-gradient(rgba(4, 12, 38, 0.72), rgba(4, 12, 38, 0.72)) padding-box,
-        linear-gradient(135deg, rgba(120, 220, 255, 0.45), rgba(120, 90, 255, 0.22), rgba(80, 240, 220, 0.32)) border-box;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06),
-        0 0 28px rgba(80, 200, 255, 0.18),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-      line-height: 0;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .b24-guests__visual::before,
-    .b24-guests__visual::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-    }
-
-    .b24-guests__visual::before {
-      z-index: 2;
-      inset: -20px -14px -30px;
-      border-radius: inherit;
-      background:
-        radial-gradient(ellipse at 20% 100%, rgba(61, 235, 214, 0.18), transparent 48%),
-        radial-gradient(ellipse at 88% 100%, rgba(93, 202, 255, 0.22), transparent 46%),
-        radial-gradient(ellipse at 76% 8%, rgba(132, 104, 255, 0.15), transparent 42%);
-      filter: blur(18px);
-      opacity: 0.86;
-      transition: opacity 0.3s ease, filter 0.3s ease;
-    }
-
-    .b24-guests__visual::after {
-      z-index: 2;
-      inset: 1px;
-      border-radius: 23px;
-      background:
-        linear-gradient(180deg, transparent 68%, rgba(59, 229, 216, 0.16) 100%),
-        radial-gradient(ellipse at 12% 100%, rgba(85, 238, 224, 0.24), transparent 34%),
-        radial-gradient(ellipse at 92% 100%, rgba(80, 200, 255, 0.22), transparent 36%);
-      mix-blend-mode: screen;
-      opacity: 0.78;
-    }
-
-    .b24-guests__visual:hover {
-      border-color: rgba(184, 236, 255, 0.5);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.08),
-        0 0 36px rgba(80, 210, 255, 0.26),
-        0 0 58px rgba(83, 238, 219, 0.12),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-    }
-
-    .b24-guests__visual:hover::before {
-      opacity: 1;
-      filter: blur(16px) saturate(1.08);
-    }
-
-    .b24-guests__image {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      border-radius: 22px;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(1.02);
-    }
-
-    .b24-guests__content {
-      min-width: 0;
-      display: grid;
-      gap: 16px;
-    }
-
-    .b24-guests__cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .b24-guests__card {
-      position: relative;
-      min-height: 176px;
-      margin: 0;
-      padding: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(180, 220, 255, 0.12);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.14) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.032));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        0 16px 40px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(12px) saturate(1.18);
-      -webkit-backdrop-filter: blur(12px) saturate(1.18);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-    }
-
-    .b24-guests__card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background:
-        linear-gradient(118deg, transparent 0 18%, rgba(255, 255, 255, 0.12) 31%, rgba(104, 228, 255, 0.08) 43%, transparent 60%),
-        radial-gradient(ellipse at 82% 86%, rgba(89, 227, 255, 0.12), transparent 42%);
-      opacity: 0.72;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .b24-guests__card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(128, 224, 255, 0.3);
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.17) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.04));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        0 24px 58px rgba(0, 8, 31, 0.18);
-    }
-
-    .b24-guests__card:hover::before {
-      opacity: 0.92;
-      transform: translateX(8px);
-    }
-
-    .b24-guests__card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .b24-guests__icon,
-    .b24-guests__note-icon {
-      position: relative;
-      isolation: isolate;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      overflow: hidden;
-      color: #effcff;
-      border: 1px solid rgba(150, 220, 255, 0.28);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(110, 220, 255, 0.28), rgba(60, 110, 255, 0.16) 45%, rgba(20, 35, 90, 0.18) 100%),
-        linear-gradient(180deg, rgba(70, 120, 255, 0.22), rgba(20, 35, 90, 0.18));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        0 0 18px rgba(80, 190, 255, 0.18),
-        0 0 36px rgba(70, 160, 255, 0.1),
-        0 14px 34px rgba(4, 22, 72, 0.22);
-      backdrop-filter: blur(10px) saturate(1.18);
-      -webkit-backdrop-filter: blur(10px) saturate(1.18);
-    }
-
-    .b24-guests__icon {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 22px;
-    }
-
-    .b24-guests__icon::before,
-    .b24-guests__note-icon::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      border-radius: inherit;
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.38), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(37, 218, 255, 0.42), transparent 58%),
-        linear-gradient(135deg, rgba(34, 214, 255, 0.32), rgba(75, 95, 255, 0.12) 58%, rgba(12, 26, 72, 0.24));
-      opacity: 0.92;
-      mix-blend-mode: screen;
-    }
-
-    .b24-guests__icon::after,
-    .b24-guests__note-icon::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      z-index: -1;
-      border-radius: inherit;
-      background: radial-gradient(circle, rgba(37, 226, 255, 0.3), transparent 70%);
-      filter: blur(8px);
-      opacity: 0.72;
-    }
-
-    .b24-guests__icon svg,
-    .b24-guests__note-icon svg {
-      position: relative;
-      z-index: 1;
-      width: 25px;
-      height: 25px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter:
-        drop-shadow(0 0 5px rgba(121, 232, 255, 0.55))
-        drop-shadow(0 0 12px rgba(61, 170, 255, 0.32));
-    }
-
-    .b24-guests__card-title {
-      margin: 0;
-      color: #ffffff;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .b24-guests__card-text {
-      margin: 9px 0 0;
-      color: #c9daf6;
-      font-size: 15px;
-      line-height: 1.48;
-    }
-
-    .b24-guests__note {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      margin: 0;
-      padding: 18px;
-      border: 1px solid rgba(120, 230, 255, 0.18);
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(80, 220, 255, 0.08));
-      box-shadow:
-        0 16px 44px rgba(0, 0, 0, 0.14),
-        0 0 28px rgba(80, 220, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .b24-guests__note-icon {
-      width: 56px;
-      height: 56px;
-      color: #f0fffb;
-      border-color: rgba(130, 255, 220, 0.36);
-      background:
-        radial-gradient(circle at 30% 30%, rgba(120, 255, 210, 0.35), rgba(25, 190, 170, 0.26) 45%, rgba(10, 80, 100, 0.22) 100%),
-        linear-gradient(180deg, rgba(70, 230, 200, 0.26), rgba(15, 90, 110, 0.2));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-        0 0 22px rgba(60, 255, 210, 0.28),
-        0 0 48px rgba(20, 210, 180, 0.16),
-        0 14px 34px rgba(4, 50, 58, 0.24);
-    }
-
-    .b24-guests__note-icon::before {
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.42), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(67, 255, 209, 0.48), transparent 58%),
-        linear-gradient(135deg, rgba(38, 240, 205, 0.36), rgba(32, 186, 170, 0.16) 58%, rgba(9, 68, 84, 0.24));
-    }
-
-    .b24-guests__note-icon::after {
-      background: radial-gradient(circle, rgba(67, 255, 209, 0.34), transparent 70%);
-    }
-
-    .b24-guests__note-icon svg {
-      filter:
-        drop-shadow(0 0 5px rgba(142, 255, 223, 0.62))
-        drop-shadow(0 0 14px rgba(40, 230, 198, 0.36));
-    }
-
-    .b24-guests__note p {
-      margin: 0;
-      color: #e1ecff;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.45;
-    }
-
-    .b24-guests__actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: clamp(34px, 3.4vw, 44px) auto 0;
-    }
-
-    .b24-guests__button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      padding: 0 28px;
-      border-radius: 14px;
-      color: #112200;
-      background: #c7f52b;
-      box-shadow: 0 16px 34px rgba(164, 220, 32, 0.32);
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1;
-      text-decoration: none;
-      transition:
-        background 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s ease,
-        color 0.25s ease;
-    }
-
-    .b24-guests__button:hover {
-      color: #142100;
-      background: linear-gradient(135deg, #cfff18, #b8ff1a);
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.45),
-        0 0 22px rgba(190, 255, 40, 0.45),
-        0 12px 34px rgba(180, 255, 30, 0.28);
-      transform: translateY(-1px);
-    }
-
-    .b24-guests__button:active {
-      color: #142100;
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.35),
-        0 0 14px rgba(190, 255, 40, 0.32);
-      transform: translateY(0);
-    }
-
-    @keyframes b24-guests-eyebrow-aurora {
-      0%, 100% { background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center; opacity: 0.9; }
-      34% { background-position: center, center, 62% 24%, 30% 78%, 68% 58%, 22% 48%, 52% 38%, center; opacity: 1; }
-      68% { background-position: center, center, 86% 30%, 42% 72%, 58% 68%, 115% 52%, -45% 46%, center; opacity: 0.94; }
-    }
-
-    @keyframes b24-guests-eyebrow-border {
-      0%, 100% { background-position: 0% 50%; opacity: 0.84; }
-      46% { background-position: 100% 50%; opacity: 1; }
-      72% { background-position: 54% 50%; opacity: 0.9; }
-    }
-
-    @media (max-width: 1100px) {
-      .b24-guests__layout {
-        grid-template-columns: 1fr;
-        align-items: start;
-        gap: 34px;
-      }
-
-      .b24-guests__visual {
-        width: min(100%, 900px);
-        height: auto;
-        margin: 0 auto;
-      }
-
-      .b24-guests__content {
-        width: min(100%, 900px);
-        margin: 0 auto;
-      }
-
-      .b24-guests__card {
-        min-height: 180px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .b24-guests {
-        padding: 42px 20px 64px;
-      }
-
-      .b24-guests__header {
-        margin-bottom: 30px;
-      }
-
-      .b24-guests__eyebrow {
-        min-height: 46px;
-        margin-bottom: 14px;
-        padding: 14px 28px;
-        font-size: 15px;
-      }
-
-      .b24-guests__title {
-        font-size: clamp(29px, 9vw, 40px);
-        letter-spacing: -0.028em;
-      }
-
-      .b24-guests__subtitle {
-        font-size: 16px;
-      }
-
-      .b24-guests__layout {
-        gap: 28px;
-      }
-
-      .b24-guests__visual {
-        border-radius: 18px;
-      }
-
-      .b24-guests__image {
-        border-radius: 16px;
-      }
-
-      .b24-guests__visual::after {
-        border-radius: 17px;
-      }
-
-      .b24-guests__cards {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .b24-guests__card {
-        min-height: 0;
-        padding: 20px;
-        border-radius: 20px;
-      }
-
-      .b24-guests__icon {
-        width: 52px;
-        height: 52px;
-        margin-bottom: 18px;
-      }
-
-      .b24-guests__note {
-        align-items: flex-start;
-        padding: 16px;
-      }
-
-      .b24-guests__note-icon {
-        width: 52px;
-        height: 52px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .b24-guests__eyebrow::before,
-      .b24-guests__eyebrow::after {
-        animation: none;
-      }
-
-      .b24-guests__card {
-        transition: none;
-      }
-    }
-
-    /* 5_workflow.html */
-    .b24-workflow {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      margin: 0;
-      padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px) clamp(56px, 8vw, 112px);
-      overflow: hidden;
-      color: #ffffff;
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
-
-    .b24-workflow::before,
-    .b24-workflow::after {
-      content: none !important;
-    }
-
-    .b24-workflow__glow,
-    .b24-workflow__orb {
-      position: absolute;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .b24-workflow__glow {
-      top: 28%;
-      left: -250px;
-      width: 360px;
-      height: 360px;
-      border-radius: 50%;
-      background: #26a9ff;
-      filter: blur(80px);
-      opacity: 0.2;
-    }
-
-    .b24-workflow__orb {
-      border-radius: 50%;
-      background: #b5d8ff;
-      box-shadow: 0 0 22px rgba(108, 174, 255, 0.86);
-      animation: b24-workflow-float 8s ease-in-out infinite;
-    }
-
-    .b24-workflow__orb--one {
-      top: 14%;
-      right: 7%;
-      width: 5px;
-      height: 5px;
-    }
-
-    .b24-workflow__orb--two {
-      bottom: 12%;
-      left: 6%;
-      width: 4px;
-      height: 4px;
-      animation-delay: 1.7s;
-    }
-
-    .b24-workflow__container {
-      width: 100%;
-      max-width: 1480px;
-      margin: 0 auto;
-    }
-
-    .b24-workflow__header {
-      max-width: 900px;
-      margin: 0 auto clamp(34px, 5vw, 64px);
-      text-align: center;
-    }
-
-    .b24-workflow__eyebrow {
-      position: relative;
-      z-index: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 55px;
-      margin: 0 0 18px;
-      padding: 17px 44px;
-      overflow: hidden;
-      border: 1px solid rgba(181, 245, 255, 0.42);
-      border-radius: 999px;
-      color: #ffffff;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.26) 0 9%, transparent 34%),
-        radial-gradient(ellipse at 88% 78%, rgba(115, 99, 255, 0.2) 0 12%, transparent 38%),
-        linear-gradient(117deg, rgba(3, 10, 31, 0.88) 0%, rgba(6, 23, 62, 0.82) 32%, rgba(12, 45, 86, 0.78) 56%, rgba(6, 19, 54, 0.86) 100%);
-      box-shadow:
-        0 0 0 1px rgba(140, 236, 255, 0.16),
-        0 0 28px rgba(80, 226, 255, 0.24),
-        0 0 58px rgba(26, 217, 180, 0.22),
-        0 0 82px rgba(125, 105, 255, 0.18),
-        0 18px 54px rgba(3, 17, 55, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.54),
-        inset 0 -1px 0 rgba(137, 238, 255, 0.18),
-        inset 0 0 26px rgba(96, 232, 255, 0.18),
-        inset 0 -18px 34px rgba(1, 7, 28, 0.42);
-      backdrop-filter: blur(20px) saturate(1.35);
-      -webkit-backdrop-filter: blur(20px) saturate(1.35);
-      font-size: clamp(17px, 1.42vw, 20px);
-      font-weight: 650;
-      line-height: 1;
-      letter-spacing: 0.18px;
-      text-shadow: 0 1px 1px rgba(0, 8, 28, 0.48);
-      transition: box-shadow 0.55s ease, border-color 0.55s ease, filter 0.55s ease;
-    }
-
-    .b24-workflow__eyebrow::before,
-    .b24-workflow__eyebrow::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .b24-workflow__eyebrow::before {
-      z-index: 0;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 12% 56%, rgba(255, 255, 255, 0.32) 0 1px, rgba(114, 241, 255, 0.42) 2px, transparent 11px),
-        radial-gradient(ellipse at 91% 47%, rgba(255, 255, 255, 0.26) 0 1px, rgba(72, 236, 198, 0.4) 2px, transparent 12px),
-        radial-gradient(ellipse at 76% 23%, rgba(0, 255, 190, 0.36) 0 3%, transparent 20%),
-        radial-gradient(ellipse at 31% 80%, rgba(37, 232, 184, 0.3) 0 5%, transparent 28%),
-        radial-gradient(ellipse at 65% 72%, rgba(97, 106, 255, 0.26) 0 8%, transparent 36%),
-        linear-gradient(104deg, transparent 0 12%, rgba(44, 237, 255, 0.1) 21%, rgba(53, 255, 206, 0.34) 31%, rgba(42, 225, 255, 0.2) 42%, transparent 56%),
-        linear-gradient(76deg, transparent 5%, rgba(8, 186, 166, 0.18) 26%, rgba(75, 255, 213, 0.3) 42%, rgba(120, 115, 255, 0.16) 63%, transparent 84%),
-        linear-gradient(136deg, rgba(6, 17, 52, 0.18), rgba(3, 42, 74, 0.34) 42%, rgba(2, 22, 56, 0.2));
-      background-size: auto, auto, 120% 130%, 140% 140%, 150% 150%, 220% 120%, 240% 140%, 100% 100%;
-      background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center;
-      opacity: 0.96;
-      mix-blend-mode: screen;
-      filter: saturate(1.18) blur(0.15px);
-      animation: b24-workflow-eyebrow-aurora 10.8s ease-in-out infinite;
-    }
-
-    .b24-workflow__eyebrow::after {
-      z-index: 1;
-      inset: -1px;
-      padding: 1px;
-      background: linear-gradient(112deg, rgba(179, 247, 255, 0.85), rgba(78, 232, 255, 0.76) 20%, rgba(54, 244, 203, 0.82) 39%, rgba(134, 117, 255, 0.68) 62%, rgba(157, 218, 255, 0.76) 82%, rgba(229, 253, 255, 0.82));
-      background-size: 260% 260%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 0 14px rgba(71, 228, 255, 0.3), 0 0 22px rgba(42, 235, 196, 0.18);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: b24-workflow-eyebrow-border 9.6s ease-in-out infinite;
-    }
-
-    .b24-workflow__eyebrow:hover {
-      border-color: rgba(193, 251, 255, 0.58);
-      filter: brightness(1.06) saturate(1.12);
-    }
-
-    .b24-workflow__eyebrow-text {
-      position: relative;
-      z-index: 2;
-      color: #ffffff;
-    }
-
-    .b24-workflow__title {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      color: #ffffff;
-      font-size: clamp(36px, 2.8vw, 48px);
-      font-weight: 600;
-      line-height: 1.12;
-      text-align: center;
-      letter-spacing: -0.035em;
-    }
-
-    .b24-workflow__subtitle {
-      max-width: 780px;
-      margin: clamp(14px, 2vw, 22px) auto 0;
-      color: #d2e2ff;
-      font-size: clamp(17px, 1.7vw, 23px);
-      line-height: 1.5;
-    }
-
-    .b24-workflow__layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(420px, 0.85fr);
-      align-items: stretch;
-      gap: clamp(34px, 3.4vw, 48px);
-    }
-
-    .b24-workflow__visual {
-      position: relative;
-      z-index: 0;
-      min-width: 0;
-      height: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(160, 220, 255, 0.35);
-      border-radius: 24px;
-      background: rgba(4, 12, 38, 0.72);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06),
-        0 0 28px rgba(80, 200, 255, 0.18),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .b24-workflow__visual::before,
-    .b24-workflow__visual::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .b24-workflow__visual::before {
-      inset: -20px -14px -30px;
-      border-radius: inherit;
-      background:
-        radial-gradient(ellipse at 20% 100%, rgba(61, 235, 214, 0.18), transparent 48%),
-        radial-gradient(ellipse at 88% 100%, rgba(93, 202, 255, 0.22), transparent 46%),
-        radial-gradient(ellipse at 76% 8%, rgba(132, 104, 255, 0.15), transparent 42%);
-      filter: blur(18px);
-      opacity: 0.86;
-    }
-
-    .b24-workflow__visual::after {
-      inset: 1px;
-      border-radius: 23px;
-      background:
-        linear-gradient(180deg, transparent 68%, rgba(59, 229, 216, 0.16) 100%),
-        radial-gradient(ellipse at 12% 100%, rgba(85, 238, 224, 0.24), transparent 34%),
-        radial-gradient(ellipse at 92% 100%, rgba(80, 200, 255, 0.22), transparent 36%);
-      mix-blend-mode: screen;
-      opacity: 0.78;
-    }
-
-    .b24-workflow__visual:hover {
-      border-color: rgba(184, 236, 255, 0.5);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.08),
-        0 0 36px rgba(80, 210, 255, 0.26),
-        0 0 58px rgba(83, 238, 219, 0.12),
-        0 24px 80px rgba(0, 0, 0, 0.28);
-    }
-
-    .b24-workflow__image {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      border-radius: 23px;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(1.02);
-    }
-
-    .b24-workflow__content {
-      min-width: 0;
-      display: grid;
-      gap: 16px;
-    }
-
-    .b24-workflow__cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .b24-workflow__card {
-      position: relative;
-      min-height: 176px;
-      margin: 0;
-      padding: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(180, 220, 255, 0.12);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.14) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.032));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        0 16px 40px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(12px) saturate(1.18);
-      -webkit-backdrop-filter: blur(12px) saturate(1.18);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-    }
-
-    .b24-workflow__card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background:
-        linear-gradient(118deg, transparent 0 18%, rgba(255, 255, 255, 0.12) 31%, rgba(104, 228, 255, 0.08) 43%, transparent 60%),
-        radial-gradient(ellipse at 82% 86%, rgba(89, 227, 255, 0.12), transparent 42%);
-      opacity: 0.72;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .b24-workflow__card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(128, 224, 255, 0.3);
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.17) 0 10%, transparent 36%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.04));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        0 24px 58px rgba(0, 8, 31, 0.18);
-    }
-
-    .b24-workflow__card:hover::before {
-      opacity: 0.92;
-      transform: translateX(8px);
-    }
-
-    .b24-workflow__card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .b24-workflow__icon,
-    .b24-workflow__note-icon {
-      position: relative;
-      isolation: isolate;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      overflow: hidden;
-      color: #effcff;
-      border: 1px solid rgba(150, 220, 255, 0.28);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(110, 220, 255, 0.28), rgba(60, 110, 255, 0.16) 45%, rgba(20, 35, 90, 0.18) 100%),
-        linear-gradient(180deg, rgba(70, 120, 255, 0.22), rgba(20, 35, 90, 0.18));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        0 0 18px rgba(80, 190, 255, 0.18),
-        0 0 36px rgba(70, 160, 255, 0.1),
-        0 14px 34px rgba(4, 22, 72, 0.22);
-      backdrop-filter: blur(10px) saturate(1.18);
-      -webkit-backdrop-filter: blur(10px) saturate(1.18);
-    }
-
-    .b24-workflow__icon {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 22px;
-    }
-
-    .b24-workflow__icon::before,
-    .b24-workflow__note-icon::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      border-radius: inherit;
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.38), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(37, 218, 255, 0.42), transparent 58%),
-        linear-gradient(135deg, rgba(34, 214, 255, 0.32), rgba(75, 95, 255, 0.12) 58%, rgba(12, 26, 72, 0.24));
-      opacity: 0.92;
-      mix-blend-mode: screen;
-    }
-
-    .b24-workflow__icon::after,
-    .b24-workflow__note-icon::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      z-index: -1;
-      border-radius: inherit;
-      background: radial-gradient(circle, rgba(37, 226, 255, 0.3), transparent 70%);
-      filter: blur(8px);
-      opacity: 0.72;
-    }
-
-    .b24-workflow__icon svg,
-    .b24-workflow__note-icon svg {
-      position: relative;
-      z-index: 1;
-      width: 25px;
-      height: 25px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter:
-        drop-shadow(0 0 5px rgba(121, 232, 255, 0.55))
-        drop-shadow(0 0 12px rgba(61, 170, 255, 0.32));
-    }
-
-    .b24-workflow__card-title {
-      margin: 0;
-      color: #ffffff;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .b24-workflow__card-text {
-      margin: 9px 0 0;
-      color: #c9daf6;
-      font-size: 15px;
-      line-height: 1.48;
-    }
-
-    .b24-workflow__note {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      margin: 0;
-      padding: 18px;
-      border: 1px solid rgba(120, 230, 255, 0.18);
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(80, 220, 255, 0.08));
-      box-shadow:
-        0 16px 44px rgba(0, 0, 0, 0.14),
-        0 0 28px rgba(80, 220, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .b24-workflow__note-icon {
-      width: 56px;
-      height: 56px;
-      color: #f0fffb;
-      border-color: rgba(130, 255, 220, 0.36);
-      background:
-        radial-gradient(circle at 30% 30%, rgba(120, 255, 210, 0.35), rgba(25, 190, 170, 0.26) 45%, rgba(10, 80, 100, 0.22) 100%),
-        linear-gradient(180deg, rgba(70, 230, 200, 0.26), rgba(15, 90, 110, 0.2));
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-        0 0 22px rgba(60, 255, 210, 0.28),
-        0 0 48px rgba(20, 210, 180, 0.16),
-        0 14px 34px rgba(4, 50, 58, 0.24);
-    }
-
-    .b24-workflow__note-icon::before {
-      background:
-        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.42), transparent 20%),
-        radial-gradient(circle at 50% 55%, rgba(67, 255, 209, 0.48), transparent 58%),
-        linear-gradient(135deg, rgba(38, 240, 205, 0.36), rgba(32, 186, 170, 0.16) 58%, rgba(9, 68, 84, 0.24));
-    }
-
-    .b24-workflow__note-icon::after {
-      background: radial-gradient(circle, rgba(67, 255, 209, 0.34), transparent 70%);
-    }
-
-    .b24-workflow__note p {
-      margin: 0;
-      color: #e1ecff;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.45;
-    }
-
-    .b24-workflow__actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: clamp(34px, 3.4vw, 44px) auto 0;
-    }
-
-    .b24-workflow__button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      padding: 0 28px;
-      border-radius: 14px;
-      color: #112200;
-      background: #c7f52b;
-      box-shadow: 0 16px 34px rgba(164, 220, 32, 0.32);
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1;
-      text-decoration: none;
-      transition:
-        background 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s ease,
-        color 0.25s ease;
-    }
-
-    .b24-workflow__button:hover {
-      color: #142100;
-      background: linear-gradient(135deg, #cfff18, #b8ff1a);
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.45),
-        0 0 22px rgba(190, 255, 40, 0.45),
-        0 12px 34px rgba(180, 255, 30, 0.28);
-      transform: translateY(-1px);
-    }
-
-    .b24-workflow__button:active {
-      color: #142100;
-      box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.35),
-        0 0 14px rgba(190, 255, 40, 0.32);
-      transform: translateY(0);
-    }
-
-    @keyframes b24-workflow-eyebrow-aurora {
-      0%, 100% { background-position: center, center, 78% 18%, 18% 85%, 76% 64%, -65% 50%, 120% 42%, center; opacity: 0.9; }
-      34% { background-position: center, center, 62% 24%, 30% 78%, 68% 58%, 22% 48%, 52% 38%, center; opacity: 1; }
-      68% { background-position: center, center, 86% 30%, 42% 72%, 58% 68%, 115% 52%, -45% 46%, center; opacity: 0.94; }
-    }
-
-    @keyframes b24-workflow-eyebrow-border {
-      0%, 100% { background-position: 0% 50%; opacity: 0.84; }
-      46% { background-position: 100% 50%; opacity: 1; }
-      72% { background-position: 54% 50%; opacity: 0.9; }
-    }
-
-    @keyframes b24-workflow-float {
-      0%, 100% { transform: translateY(0); opacity: 0.65; }
-      50% { transform: translateY(-12px); opacity: 1; }
-    }
-
-    @media (max-width: 1100px) {
-      .b24-workflow__layout {
-        grid-template-columns: 1fr;
-        align-items: start;
-        gap: 34px;
-      }
-
-      .b24-workflow__visual,
-      .b24-workflow__content {
-        width: min(100%, 900px);
-        margin: 0 auto;
-      }
-
-      .b24-workflow__visual {
-        height: auto;
-      }
-
-      .b24-workflow__image {
-        height: auto;
-        object-fit: contain;
-      }
-
-      .b24-workflow__card {
-        min-height: 180px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .b24-workflow {
-        padding: 42px 20px 64px;
-      }
-
-      .b24-workflow__header {
-        margin-bottom: 30px;
-      }
-
-      .b24-workflow__eyebrow {
-        min-height: 46px;
-        margin-bottom: 14px;
-        padding: 14px 28px;
-        font-size: 15px;
-      }
-
-      .b24-workflow__title {
-        font-size: clamp(29px, 9vw, 40px);
-        letter-spacing: -0.028em;
-      }
-
-      .b24-workflow__subtitle {
-        font-size: 16px;
-      }
-
-      .b24-workflow__layout {
-        gap: 28px;
-      }
-
-      .b24-workflow__visual {
-        border-radius: 18px;
-      }
-
-      .b24-workflow__visual::after {
-        border-radius: 17px;
-      }
-
-      .b24-workflow__image {
-        border-radius: 17px;
-      }
-
-      .b24-workflow__cards {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .b24-workflow__card {
-        min-height: 0;
-        padding: 20px;
-        border-radius: 20px;
-      }
-
-      .b24-workflow__icon,
-      .b24-workflow__note-icon {
-        width: 52px;
-        height: 52px;
-      }
-
-      .b24-workflow__icon {
-        margin-bottom: 18px;
-      }
-
-      .b24-workflow__note {
-        align-items: flex-start;
-        padding: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .b24-workflow__eyebrow::before,
-      .b24-workflow__eyebrow::after,
-      .b24-workflow__orb {
-        animation: none;
-      }
-
-      .b24-workflow__card,
-      .b24-workflow__visual,
-      .b24-workflow__eyebrow {
-        transition: none;
       }
     }
 
@@ -4519,9 +2465,13 @@
       color: #ffffff;
     }
 
+    #crossplatform .b24-crossplatform__title,
+    #crossplatform .b24-crossplatform__card-title {
+      color: #fff !important;
+    }
+
     .b24-crossplatform__title {
       margin: 0;
-      color: rgb(255, 255, 255);
       font-family: Montserrat, sans-serif;
       font-size: 48px;
       font-style: normal;
@@ -4544,140 +2494,67 @@
     .b24-crossplatform__cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      justify-content: center;
+      justify-items: center;
+      align-items: start;
+      gap: clamp(28px, 3vw, 40px);
+      width: 100%;
       margin-top: clamp(42px, 5vw, 66px);
     }
 
     .b24-crossplatform__card {
-      position: relative;
-      min-height: 218px;
-      padding: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      outline: 0;
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 18% 8%, rgba(238, 254, 255, 0.24) 0 9%, rgba(111, 226, 255, 0.16) 18%, transparent 42%),
-        radial-gradient(ellipse at 82% 88%, rgba(147, 88, 255, 0.28) 0 16%, rgba(71, 115, 255, 0.16) 38%, transparent 66%),
-        linear-gradient(135deg, rgba(92, 140, 255, 0.2) 0%, rgba(62, 95, 220, 0.18) 40%, rgba(110, 95, 255, 0.2) 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        inset 0 0 36px rgba(146, 224, 255, 0.12),
-        inset 0 -34px 70px rgba(5, 12, 42, 0.2),
-        0 22px 52px rgba(3, 12, 42, 0.28),
-        0 0 44px rgba(80, 207, 255, 0.16),
-        0 0 76px rgba(111, 82, 255, 0.1);
-      backdrop-filter: blur(24px) saturate(1.45);
-      -webkit-backdrop-filter: blur(24px) saturate(1.45);
-      transition: transform 0.36s ease, box-shadow 0.36s ease, border-color 0.36s ease, filter 0.36s ease;
-    }
-
-    .b24-crossplatform__card::before,
-    .b24-crossplatform__card::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      transition: opacity 0.36s ease, transform 0.36s ease, filter 0.36s ease;
-    }
-
-    .b24-crossplatform__card::before {
-      top: -44px;
-      left: -34px;
-      width: 188px;
-      height: 132px;
-      border-radius: 55% 45% 62% 38% / 46% 62% 38% 54%;
-      background:
-        radial-gradient(ellipse at 36% 35%, rgba(255, 255, 255, 0.64) 0 9%, rgba(190, 246, 255, 0.42) 24%, rgba(87, 218, 255, 0.18) 48%, transparent 72%);
-      filter: blur(16px);
-      opacity: 0.5;
-      mix-blend-mode: screen;
-    }
-
-    .b24-crossplatform__card::after {
-      right: -58px;
-      bottom: -82px;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 58% 45%, rgba(200, 244, 255, 0.26) 0 8%, rgba(72, 214, 255, 0.3) 24%, rgba(76, 111, 255, 0.2) 48%, rgba(133, 78, 255, 0.16) 62%, transparent 78%);
-      filter: blur(24px);
-      opacity: 0.62;
-      mix-blend-mode: screen;
-    }
-
-    .b24-crossplatform__card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(226, 250, 255, 0.34);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 0 42px rgba(158, 234, 255, 0.16),
-        inset 0 -34px 70px rgba(5, 12, 42, 0.16),
-        0 28px 64px rgba(3, 12, 42, 0.32),
-        0 0 58px rgba(80, 221, 255, 0.24),
-        0 0 90px rgba(124, 92, 255, 0.16);
-      filter: brightness(1.06) saturate(1.08);
-    }
-
-    .b24-crossplatform__card:hover::before {
-      opacity: 0.72;
-      transform: translate(8px, 4px) scale(1.05);
-      filter: blur(14px);
-    }
-
-    .b24-crossplatform__card:hover::after {
-      opacity: 0.82;
-      transform: scale(1.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      width: 100%;
+      max-width: 240px;
+      padding: 0;
+      text-align: center;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .b24-crossplatform__card-icon {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      margin-bottom: 22px;
-      border: 1px solid rgba(224, 252, 255, 0.24);
-      outline: 0;
-      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 clamp(70px, 6vw, 88px);
+      width: clamp(70px, 6vw, 88px);
+      height: clamp(70px, 6vw, 88px);
+      margin: 0 auto;
       color: #ffffff;
-      background:
-        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.48) 0 12%, rgba(185, 246, 255, 0.2) 27%, transparent 48%),
-        linear-gradient(135deg, rgba(92, 204, 255, 0.34), rgba(58, 102, 255, 0.24) 54%, rgba(122, 92, 255, 0.18));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.4),
-        inset 0 -10px 22px rgba(9, 30, 90, 0.18),
-        0 0 24px rgba(80, 229, 255, 0.34),
-        0 12px 28px rgba(5, 16, 54, 0.24);
-      backdrop-filter: blur(12px) saturate(1.35);
-      -webkit-backdrop-filter: blur(12px) saturate(1.35);
-      transition: transform 0.36s ease, box-shadow 0.36s ease, background 0.36s ease, border-color 0.36s ease;
-    }
-
-    .b24-crossplatform__card:hover .b24-crossplatform__card-icon {
-      transform: translateY(-1px);
-      border-color: rgba(239, 254, 255, 0.34);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        inset 0 -10px 22px rgba(9, 30, 90, 0.14),
-        0 0 34px rgba(92, 238, 255, 0.48),
-        0 16px 34px rgba(5, 16, 54, 0.3);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .b24-crossplatform__icon-svg {
       display: block;
-      width: 30px;
-      height: 30px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
       stroke: currentColor;
-      stroke-width: 1.75;
+      stroke-width: 3.2;
       stroke-linecap: round;
       stroke-linejoin: round;
+      opacity: 0.96;
       vector-effect: non-scaling-stroke;
     }
 
-    .b24-crossplatform__card-title { position: relative; z-index: 1; margin: 0; color: #ffffff; font-size: 19px; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
-    .b24-crossplatform__card-text { position: relative; z-index: 1; margin: 10px 0 0; color: rgba(222, 238, 255, 0.78); font-size: 15px; line-height: 1.5; }
+    .b24-crossplatform__card-title {
+      width: 100%;
+      min-height: 46px;
+      margin: 6px 0 0;
+      font-size: clamp(16px, 1.85vw, 19px);
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
 
     .b24-crossplatform__ecosystem {
       position: relative;
@@ -4686,7 +2563,7 @@
       justify-content: center;
       width: 100%;
       max-width: 1080px;
-      margin: clamp(56px, 6.5vw, 86px) auto 0;
+      margin: clamp(34px, 4vw, 52px) auto 0;
       padding: clamp(10px, 2vw, 22px) 0;
       overflow: visible;
     }
@@ -4701,30 +2578,28 @@
     }
 
     .b24-crossplatform__ecosystem::before {
-      bottom: -4%;
+      bottom: -5%;
       z-index: 0;
-      width: min(94vw, 1040px);
-      height: clamp(210px, 30vw, 385px);
+      width: min(92vw, 1010px);
+      height: clamp(220px, 30vw, 390px);
       background:
-        radial-gradient(ellipse at 50% 64%, rgba(246, 254, 255, 0.54) 0 8%, rgba(164, 229, 255, 0.42) 21%, rgba(81, 191, 255, 0.29) 40%, rgba(54, 128, 255, 0.15) 60%, rgba(54, 128, 255, 0) 78%),
-        radial-gradient(ellipse at 23% 70%, rgba(140, 226, 255, 0.24) 0 19%, rgba(58, 170, 255, 0.13) 42%, transparent 70%),
-        radial-gradient(ellipse at 78% 69%, rgba(152, 230, 255, 0.22) 0 18%, rgba(75, 146, 255, 0.12) 43%, transparent 72%);
-      filter: blur(32px);
-      transform: translateX(-50%) scaleX(1.08);
+        radial-gradient(ellipse at 50% 58%, rgba(248, 254, 255, 0.5) 0 10%, rgba(178, 235, 255, 0.36) 25%, rgba(92, 196, 255, 0.18) 48%, rgba(72, 158, 255, 0.08) 68%, rgba(72, 158, 255, 0) 84%),
+        radial-gradient(ellipse at 50% 78%, rgba(174, 232, 255, 0.16) 0 28%, rgba(101, 197, 255, 0.08) 55%, rgba(101, 197, 255, 0) 82%);
+      filter: blur(48px);
+      transform: translateX(-50%) scaleX(1.02);
       mix-blend-mode: screen;
     }
 
     .b24-crossplatform__ecosystem::after {
-      bottom: -13%;
+      bottom: -14%;
       z-index: 1;
-      width: min(100vw, 1100px);
-      height: clamp(220px, 31vw, 400px);
+      width: min(94vw, 1040px);
+      height: clamp(230px, 31vw, 405px);
       background:
-        radial-gradient(ellipse at 50% 62%, rgba(255, 255, 255, 0.62) 0 8%, rgba(194, 239, 255, 0.52) 20%, rgba(135, 215, 255, 0.32) 42%, rgba(120, 200, 255, 0) 74%),
-        radial-gradient(ellipse at 24% 68%, rgba(170, 230, 255, 0.14) 0 18%, rgba(113, 210, 255, 0.08) 38%, rgba(113, 210, 255, 0) 67%),
-        radial-gradient(ellipse at 78% 66%, rgba(186, 236, 255, 0.12) 0 16%, rgba(126, 210, 255, 0.07) 39%, rgba(126, 210, 255, 0) 68%);
-      filter: blur(38px);
-      transform: translateX(-50%) scaleX(1.06);
+        radial-gradient(ellipse at 50% 54%, rgba(255, 255, 255, 0.48) 0 9%, rgba(210, 244, 255, 0.36) 24%, rgba(143, 219, 255, 0.16) 48%, rgba(120, 200, 255, 0) 78%),
+        radial-gradient(ellipse at 50% 78%, rgba(190, 238, 255, 0.14) 0 30%, rgba(126, 210, 255, 0.06) 58%, rgba(126, 210, 255, 0) 84%);
+      filter: blur(58px);
+      transform: translateX(-50%) scaleX(1.01);
       mix-blend-mode: screen;
     }
 
@@ -4750,17 +2625,38 @@
       pointer-events: none;
     }
 
-    .b24-crossplatform__image-decor::before {
+    .b24-crossplatform__image-decor::before,
+    .b24-crossplatform__image-decor::after {
       content: "";
       position: absolute;
-      top: 15%;
-      left: 26%;
-      width: min(46vw, 520px);
-      height: clamp(96px, 13vw, 150px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .b24-crossplatform__image-decor::before {
+      top: -18%;
+      left: 50%;
+      width: min(112vw, 1180px);
+      height: clamp(300px, 38vw, 520px);
       border-radius: 999px;
-      background: linear-gradient(101deg, rgba(231, 252, 255, 0), rgba(219, 250, 255, 0.22) 24%, rgba(122, 242, 255, 0.18) 51%, rgba(255, 255, 255, 0.16) 74%, rgba(231, 252, 255, 0));
-      filter: blur(18px);
-      transform: rotate(-5deg);
+      background:
+        radial-gradient(ellipse at 50% 28%, rgba(255, 255, 255, 0.68) 0 8%, rgba(229, 249, 255, 0.46) 23%, rgba(166, 226, 255, 0.24) 48%, rgba(134, 207, 255, 0.08) 70%, rgba(134, 207, 255, 0) 86%),
+        radial-gradient(ellipse at 50% 50%, rgba(210, 242, 255, 0.15) 0 24%, rgba(144, 215, 255, 0.06) 56%, rgba(144, 215, 255, 0) 82%);
+      filter: blur(64px);
+      opacity: 0.9;
+      transform: translateX(-50%);
+    }
+
+    .b24-crossplatform__image-decor::after {
+      right: 2%;
+      bottom: -17%;
+      left: 2%;
+      height: clamp(190px, 24vw, 320px);
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.28) 0 9%, rgba(190, 236, 255, 0.18) 34%, rgba(120, 200, 255, 0.07) 58%, rgba(120, 200, 255, 0) 76%);
+      filter: blur(70px);
+      opacity: 0.52;
     }
 
     .b24-crossplatform__softlight,
@@ -4776,30 +2672,34 @@
     }
 
     .b24-crossplatform__softlight--main {
-      top: 4%;
-      left: 31%;
-      width: min(42vw, 470px);
-      height: clamp(150px, 20vw, 245px);
-      background: radial-gradient(circle at 50% 48%, rgba(246, 254, 255, 0.38) 0 12%, rgba(141, 243, 255, 0.24) 31%, rgba(83, 216, 255, 0.11) 54%, rgba(83, 216, 255, 0) 74%);
-      filter: blur(24px);
+      top: -5%;
+      left: 50%;
+      width: min(62vw, 680px);
+      height: clamp(200px, 26vw, 335px);
+      background: radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.5) 0 11%, rgba(218, 247, 255, 0.32) 31%, rgba(145, 221, 255, 0.13) 58%, rgba(145, 221, 255, 0) 82%);
+      filter: blur(48px);
+      opacity: 0.9;
+      transform: translateX(-50%);
     }
 
     .b24-crossplatform__softlight--left {
-      top: 12%;
-      left: 20%;
-      width: min(28vw, 320px);
-      height: clamp(110px, 15vw, 180px);
-      background: radial-gradient(circle, rgba(220, 255, 248, 0.32) 0 15%, rgba(69, 238, 214, 0.17) 43%, rgba(69, 238, 214, 0) 72%);
-      filter: blur(22px);
+      top: 7%;
+      left: 18%;
+      width: min(34vw, 380px);
+      height: clamp(145px, 18vw, 235px);
+      background: radial-gradient(ellipse at 58% 42%, rgba(246, 253, 255, 0.18) 0 16%, rgba(183, 236, 255, 0.1) 46%, rgba(120, 209, 255, 0) 82%);
+      filter: blur(58px);
+      opacity: 0.42;
     }
 
     .b24-crossplatform__softlight--center {
-      top: 22%;
-      left: 45%;
-      width: min(24vw, 280px);
-      height: clamp(84px, 12vw, 145px);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0 11%, rgba(149, 226, 255, 0.19) 40%, rgba(149, 226, 255, 0) 74%);
-      filter: blur(18px);
+      top: 6%;
+      left: 53%;
+      width: min(40vw, 450px);
+      height: clamp(135px, 18vw, 230px);
+      background: radial-gradient(ellipse at 45% 38%, rgba(255, 255, 255, 0.22) 0 14%, rgba(198, 239, 255, 0.12) 44%, rgba(149, 226, 255, 0) 82%);
+      filter: blur(56px);
+      opacity: 0.5;
     }
 
     .b24-crossplatform__tech-arc {
@@ -4853,94 +2753,6 @@
         drop-shadow(0 0 34px rgba(148, 231, 255, 0.22));
     }
 
-    .b24-crossplatform__laptop { position: relative; z-index: 3; width: min(56vw, 610px); filter: drop-shadow(0 32px 40px rgba(0, 6, 27, 0.45)); }
-    .b24-crossplatform__screen { aspect-ratio: 1.62; overflow: hidden; border: 7px solid #202943; border-radius: 18px 18px 8px 8px; background: #f6f8fd; box-shadow: 0 0 0 1px rgba(173, 211, 255, 0.3), 0 0 42px rgba(61, 156, 255, 0.14); }
-    .b24-crossplatform__laptop-base { display: block; width: 110%; height: 13px; margin-left: -5%; border-radius: 3px 3px 18px 18px; background: linear-gradient(180deg, #9dacbf, #56647a); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.45); }
-    .b24-crossplatform__ui-top { display: flex; align-items: center; gap: 5px; height: 11%; padding: 0 3%; color: #7f8ca3; background: #ffffff; font: 600 8px/1 Arial, sans-serif; }
-    .b24-crossplatform__ui-top i { width: 5px; height: 5px; border-radius: 50%; background: #cad3e1; }
-    .b24-crossplatform__ui-top span { margin-left: auto; color: #3097ed; }
-    .b24-crossplatform__ui-body { display: grid; grid-template-columns: 19% 1fr; height: 89%; }
-    .b24-crossplatform__ui-side { display: flex; flex-direction: column; gap: 8%; padding: 15% 20%; background: #192d52; }
-    .b24-crossplatform__ui-side i { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); }
-    .b24-crossplatform__ui-main { padding: 6% 5%; background: linear-gradient(135deg, #edf6ff, #f6f3ff); }
-    .b24-crossplatform__ui-welcome { color: #1d3154; font: 700 clamp(8px, 1.1vw, 14px)/1 Arial, sans-serif; }
-    .b24-crossplatform__ui-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-top: 5%; }
-    .b24-crossplatform__ui-stats i { height: clamp(30px, 5vw, 62px); border-radius: 7px; background: linear-gradient(135deg, #51b9ff, #6279eb); box-shadow: 0 8px 16px rgba(68, 135, 225, 0.16); }
-    .b24-crossplatform__ui-stats i:nth-child(2) { background: linear-gradient(135deg, #8b72f1, #bd7cf5); }
-    .b24-crossplatform__ui-stats i:nth-child(3) { background: linear-gradient(135deg, #41c9ce, #4d94e4); }
-    .b24-crossplatform__ui-lines { display: flex; flex-direction: column; gap: 8px; margin-top: 6%; }
-    .b24-crossplatform__ui-lines i { width: 100%; height: clamp(9px, 1.3vw, 16px); border-radius: 5px; background: #ffffff; box-shadow: 0 4px 12px rgba(44, 72, 116, 0.07); }
-
-    .b24-crossplatform__phone {
-      position: absolute;
-      z-index: 5;
-      right: 11%;
-      bottom: 0;
-      width: clamp(94px, 10.5vw, 126px);
-      aspect-ratio: 0.52;
-      padding: 16% 10% 10%;
-      border: 6px solid #28314b;
-      border-radius: 24px;
-      background: linear-gradient(160deg, #f8fbff, #e9f3ff);
-      box-shadow: 0 28px 45px rgba(0, 5, 25, 0.5), 0 0 35px rgba(55, 157, 255, 0.16);
-      transform: rotate(3deg);
-    }
-
-    .b24-crossplatform__phone-speaker { position: absolute; top: 3%; left: 38%; width: 24%; height: 2px; border-radius: 4px; background: #667189; }
-    .b24-crossplatform__phone-logo { color: #1e3559; font: 700 clamp(8px, 1vw, 12px)/1 Arial, sans-serif; }
-    .b24-crossplatform__phone-logo span { color: #289aed; }
-    .b24-crossplatform__phone-card { display: flex; flex-direction: column; gap: 5px; margin-top: 18%; padding: 9%; border-radius: 8px; background: linear-gradient(135deg, #359ee9, #675ee4); }
-    .b24-crossplatform__phone-card i { width: 25%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.72); }
-    .b24-crossplatform__phone-card span { width: 80%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.52); }
-    .b24-crossplatform__phone-card span:last-child { width: 55%; }
-    .b24-crossplatform__phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: 13%; }
-    .b24-crossplatform__phone-grid i { aspect-ratio: 1.25; border-radius: 6px; background: #ffffff; box-shadow: 0 4px 10px rgba(36, 75, 128, 0.1); }
-    .b24-crossplatform__phone-home { position: absolute; bottom: 3%; left: 34%; width: 32%; height: 3px; border-radius: 5px; background: #8995a7; }
-
-    .b24-crossplatform__desktop-app {
-      position: absolute;
-      z-index: 4;
-      left: 8%;
-      bottom: 28px;
-      width: clamp(155px, 18vw, 220px);
-      padding: 12px;
-      border: 1px solid rgba(194, 222, 255, 0.25);
-      border-radius: 16px;
-      background: rgba(24, 37, 69, 0.92);
-      box-shadow: 0 24px 45px rgba(0, 5, 25, 0.45), 0 0 34px rgba(95, 104, 255, 0.16);
-      backdrop-filter: blur(15px);
-      transform: rotate(-3deg);
-    }
-
-    .b24-crossplatform__app-head { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; color: #f2f7ff; font-size: 10px; }
-    .b24-crossplatform__app-head i { width: 7px; height: 7px; border-radius: 50%; background: #48c8ff; box-shadow: 0 0 9px #48c8ff; }
-    .b24-crossplatform__app-head b { margin-left: auto; color: #7788a6; letter-spacing: 1px; }
-    .b24-crossplatform__app-person { display: grid; grid-template-columns: 25px 1fr; gap: 3px 8px; margin-top: 7px; }
-    .b24-crossplatform__app-person span { grid-row: span 2; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #45bdf5, #6865e9); font-size: 9px; }
-    .b24-crossplatform__app-person i { align-self: end; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
-    .b24-crossplatform__app-person i:last-child { align-self: start; width: 65%; background: rgba(255, 255, 255, 0.1); }
-
-    .b24-crossplatform__cloud,
-    .b24-crossplatform__server {
-      position: absolute;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border: 1px solid rgba(169, 216, 255, 0.28);
-      border-radius: 14px;
-      background: rgba(33, 58, 105, 0.6);
-      box-shadow: 0 16px 35px rgba(0, 7, 31, 0.3), 0 0 28px rgba(59, 157, 255, 0.13);
-      backdrop-filter: blur(16px);
-    }
-
-    .b24-crossplatform__cloud { top: 14px; right: 12%; }
-    .b24-crossplatform__server { top: 55px; left: 11%; }
-    .b24-crossplatform__cloud-icon, .b24-crossplatform__server-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #d9f2ff; background: rgba(66, 162, 255, 0.2); font-size: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
-    .b24-crossplatform__cloud > span:last-child, .b24-crossplatform__server > span:last-child { display: flex; flex-direction: column; gap: 3px; color: #9db0cd; font-size: 9px; line-height: 1.1; }
-    .b24-crossplatform__cloud b, .b24-crossplatform__server b { color: #ffffff; font-size: 11px; }
-
     .b24-crossplatform__summary {
       display: flex;
       align-items: center;
@@ -4948,13 +2760,8 @@
       gap: 12px;
       max-width: 1020px;
       margin: clamp(35px, 5vw, 56px) auto 0;
-      padding: 17px 24px;
+      padding: 0;
       color: #e7f3ff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.055);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(4, 12, 40, 0.18);
-      backdrop-filter: blur(14px);
       text-align: center;
       font-size: clamp(15px, 1.3vw, 18px);
       line-height: 1.45;
@@ -4966,46 +2773,67 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: clamp(34px, 3.4vw, 44px) auto 0;
+      margin: clamp(52px, calc(3.4vw + 18px), 62px) auto 0;
     }
 
     .b24-crossplatform__button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 54px;
-      padding: 0 28px;
+      min-width: 226px;
+      min-height: 62px;
+      padding: 18px 44px;
       border-radius: 14px;
       color: #112200;
       background: #c7f52b;
-      box-shadow: 0 16px 34px rgba(164, 220, 32, 0.32);
-      font-size: 16px;
-      font-weight: 600;
+      box-shadow:
+        0 0 0 1px rgba(220, 255, 120, 0.34),
+        0 0 26px rgba(190, 255, 40, 0.34),
+        0 18px 42px rgba(164, 220, 32, 0.42);
+      font-size: 18px;
+      font-weight: 700;
       line-height: 1;
       text-decoration: none;
+      cursor: pointer;
+      transform: translateY(0) scale(1);
       transition:
-        background 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s ease,
-        color 0.25s ease;
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
     }
 
-    .b24-crossplatform__button:hover {
-      color: #142100;
-      background: linear-gradient(135deg, #cfff18, #b8ff1a);
+    .b24-crossplatform__button:hover,
+    .b24-crossplatform__button:focus-visible {
+      color: #112200;
+      background-color: #d2ff3a;
+      text-decoration: none;
+      transform: translateY(-2px) scale(1.02);
       box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.45),
-        0 0 22px rgba(190, 255, 40, 0.45),
-        0 12px 34px rgba(180, 255, 30, 0.28);
-      transform: translateY(-1px);
+        0 0 0 1px rgba(226, 255, 136, 0.46),
+        0 0 34px rgba(202, 255, 54, 0.48),
+        0 22px 50px rgba(174, 230, 36, 0.48);
+    }
+
+    .b24-crossplatform__button:focus-visible {
+      outline: 2px solid rgba(236, 255, 164, 0.72);
+      outline-offset: 4px;
+    }
+
+    .b24-crossplatform__button:visited,
+    .b24-crossplatform__button:focus,
+    .b24-crossplatform__button:active {
+      color: #112200;
+      text-decoration: none;
     }
 
     .b24-crossplatform__button:active {
-      color: #142100;
+      color: #112200;
+      background-color: #c7f52b;
+      transform: translateY(0) scale(1);
       box-shadow:
-        0 0 0 1px rgba(220, 255, 120, 0.35),
-        0 0 14px rgba(190, 255, 40, 0.32);
-      transform: translateY(0);
+        0 0 0 1px rgba(220, 255, 120, 0.34),
+        0 0 24px rgba(190, 255, 40, 0.34),
+        0 14px 34px rgba(164, 220, 32, 0.34);
     }
 
     @keyframes b24-crossplatform-badge-aurora {
@@ -5019,46 +2847,34 @@
     }
 
     @media (max-width: 980px) {
-      .b24-crossplatform__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .b24-crossplatform__card { min-height: 200px; }
-      .b24-crossplatform__ecosystem { max-width: 920px; margin-top: clamp(48px, 6vw, 72px); }
+      .b24-crossplatform__ecosystem { max-width: 920px; margin-top: clamp(34px, 5vw, 52px); }
       .b24-crossplatform__image { width: min(100%, 820px); max-height: clamp(260px, 48vw, 430px); }
-      .b24-crossplatform__laptop { width: min(66vw, 540px); }
-      .b24-crossplatform__desktop-app { left: 2%; }
-      .b24-crossplatform__phone { right: 4%; }
-      .b24-crossplatform__cloud { right: 5%; }
-      .b24-crossplatform__server { left: 4%; }
+    }
+
+    @media (max-width: 739px) {
+      .b24-crossplatform__cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 12px;
+        margin-top: 34px;
+      }
+      .b24-crossplatform__card-icon { flex-basis: 68px; width: 68px; height: 68px; }
+      .b24-crossplatform__card-title { min-height: 0; font-size: clamp(14px, 4vw, 17px); }
     }
 
     @media (max-width: 640px) {
       .b24-crossplatform { padding: 70px 20px 88px; }
-      .b24-crossplatform__badge { min-height: 50px; padding: 15px 28px; font-size: 16px; }
-      .b24-crossplatform__title { font-size: clamp(36px, 11vw, 46px); line-height: 1.125; }
+      .b24-crossplatform__badge { min-height: 50px; padding: 15px 24px; font-size: clamp(14px, 4vw, 16px); }
+      .b24-crossplatform__title { font-size: clamp(32px, 9vw, 44px); line-height: 1.125; text-wrap: balance; }
       .b24-crossplatform__subtitle { font-size: 16px; line-height: 1.5; }
-      .b24-crossplatform__cards { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; }
-      .b24-crossplatform__card { min-height: 0; padding: 20px; border-radius: 22px; }
-      .b24-crossplatform__card-icon { width: 48px; height: 48px; margin-bottom: 17px; border-radius: 50%; }
-      .b24-crossplatform__icon-svg { width: 26px; height: 26px; }
-      .b24-crossplatform__ecosystem { margin-top: 44px; padding: 4px 0; overflow: hidden; }
-      .b24-crossplatform__orbit { width: 105%; height: 145px; }
+      .b24-crossplatform__ecosystem { margin-top: 34px; padding: 4px 0; }
+      .b24-crossplatform__image-decor { border-radius: 24px; }
+      .b24-crossplatform__orbit { width: 105%; height: 45%; }
       .b24-crossplatform__image { width: 100%; max-height: 330px; }
-      .b24-crossplatform__laptop { width: min(78vw, 390px); }
-      .b24-crossplatform__screen { border-width: 4px; border-radius: 11px 11px 5px 5px; }
-      .b24-crossplatform__laptop-base { height: 8px; }
-      .b24-crossplatform__phone { right: -2%; width: 74px; border-width: 4px; border-radius: 17px; }
-      .b24-crossplatform__desktop-app { bottom: 22px; left: -3%; width: 120px; padding: 8px; border-radius: 12px; }
-      .b24-crossplatform__app-person { grid-template-columns: 18px 1fr; gap: 2px 5px; margin-top: 5px; }
-      .b24-crossplatform__cloud, .b24-crossplatform__server { gap: 6px; padding: 7px 8px; border-radius: 10px; }
-      .b24-crossplatform__cloud { top: 8px; right: -1%; }
-      .b24-crossplatform__server { top: 26px; left: -2%; }
-      .b24-crossplatform__cloud-icon, .b24-crossplatform__server-icon { width: 25px; height: 25px; border-radius: 7px; font-size: 13px; }
-      .b24-crossplatform__cloud > span:last-child, .b24-crossplatform__server > span:last-child { font-size: 7px; }
-      .b24-crossplatform__cloud b, .b24-crossplatform__server b { font-size: 8px; }
-      .b24-crossplatform__summary { align-items: flex-start; margin-top: 30px; padding: 15px 17px; border-radius: 16px; text-align: left; font-size: 14px; }
+      .b24-crossplatform__summary { margin-top: 30px; font-size: 14px; text-wrap: balance; }
+      .b24-crossplatform__button { min-width: 210px; min-height: 58px; padding: 16px 34px; font-size: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .b24-crossplatform__card { transition: none; }
       .b24-crossplatform__badge::before,
       .b24-crossplatform__badge::after { animation: none; }
     }
@@ -5069,7 +2885,7 @@
       isolation: isolate;
       width: 100%;
       margin: 0;
-      padding: clamp(56px, 8vw, 112px) clamp(18px, 4vw, 56px);
+      padding: clamp(56px, 8vw, 112px) clamp(18px, 4vw, 56px) clamp(24px, 3vw, 40px);
       color: #fff;
       background: transparent !important;
       background-color: transparent !important;
@@ -5094,7 +2910,8 @@
       gap: 12px;
       width: max-content;
       min-height: 55px;
-      margin: 0 auto clamp(24px, 3vw, 34px);
+      max-width: 100%;
+      margin: 0 auto clamp(24px, 3.35vw, 46px);
       padding: 17px 44px;
       overflow: hidden;
       color: #ffffff;
@@ -5208,86 +3025,19 @@
     }
 
     .b24-premium-award__card {
-      position: relative;
-      isolation: isolate;
       display: grid;
       grid-template-columns: minmax(300px, .78fr) minmax(0, 1.42fr);
-      width: 100%;
+      align-items: center;
+      gap: clamp(30px, 4vw, 58px);
       max-width: 1220px;
-      min-height: 570px;
       margin: 0 auto;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 46%, rgba(45, 210, 255, .16), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(140, 80, 255, .18), transparent 36%),
-        radial-gradient(circle at 45% 105%, rgba(40, 220, 210, .1), transparent 42%),
-        linear-gradient(135deg, rgba(10, 34, 88, .92), rgba(15, 42, 115, .92) 48%, rgba(30, 34, 115, .9));
-      border: 1px solid rgba(150, 230, 255, .38);
-      border-radius: 36px;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, .04) inset,
-        0 0 22px rgba(80, 220, 255, .2),
-        0 0 42px rgba(120, 90, 255, .12),
-        0 28px 90px rgba(0, 0, 0, .34);
-      backdrop-filter: blur(24px) saturate(1.12);
-      -webkit-backdrop-filter: blur(24px) saturate(1.12);
-    }
-
-    .b24-premium-award__card::before {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 50%, transparent 0, rgba(0, 8, 35, .16) 72%),
-        linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(0, 0, 0, .08));
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
-    .b24-premium-award__card::after {
-      content: "";
-      position: absolute;
-      z-index: 3;
-      inset: 0;
-      border-radius: inherit;
-      background:
-        linear-gradient(90deg, rgba(80, 230, 255, .2), transparent 22%, transparent 74%, rgba(155, 95, 255, .18)),
-        linear-gradient(180deg, rgba(160, 235, 255, .18), transparent 18%);
-      opacity: .55;
-      mix-blend-mode: screen;
-      pointer-events: none;
     }
 
     .b24-premium-award__visual {
       position: relative;
-      z-index: 2;
       display: grid;
-      min-height: 570px;
       place-items: center;
-      overflow: visible;
-    }
-
-    .b24-premium-award__visual,
-    .b24-premium-award__content {
-      background: transparent !important;
-      background-image: none !important;
-      border: 0 !important;
-      border-right: 0 !important;
-      border-left: 0 !important;
-      outline: 0 !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      mix-blend-mode: normal !important;
-    }
-
-    .b24-premium-award__visual::before,
-    .b24-premium-award__visual::after,
-    .b24-premium-award__content::before,
-    .b24-premium-award__content::after {
-      content: none;
-      display: none;
+      min-height: clamp(360px, 41vw, 570px);
     }
 
     .b24-premium-award__halo {
@@ -5393,12 +3143,9 @@
     .b24-premium-award__spark--three { right: 23%; bottom: 23%; width: 4px; height: 4px; }
 
     .b24-premium-award__content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      padding: clamp(46px, 5.2vw, 72px) clamp(38px, 5.5vw, 78px);
+      min-width: 0;
+      padding-inline: clamp(0px, 20vw - 194px, 78px);
+      text-align: left;
     }
 
     .b24-premium-award__eyebrow {
@@ -5412,16 +3159,17 @@
       text-transform: uppercase;
     }
 
-    .b24-premium-award__title {
+    #b291706 .b24-premium-award__title {
       max-width: 720px;
       margin: 0;
-      color: #fff;
+      color: #fff !important;
       font-family: Montserrat, Arial, sans-serif;
       font-size: clamp(29px, 3.15vw, 43px);
       font-weight: 600;
       line-height: 1.14;
       letter-spacing: -.032em;
       text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     .b24-premium-award__description {
@@ -5456,7 +3204,7 @@
     }
 
     .b24-premium-award__criteria {
-      width: min(100%, 340px);
+      width: min(100%, 330px);
     }
 
     .b24-premium-award__criteria p {
@@ -5500,6 +3248,7 @@
     }
 
     .b24-premium-award__link {
+      max-width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -5507,7 +3256,7 @@
       gap: 12px;
       min-height: 52px;
       padding: 14px 19px 14px 23px;
-      color: #fff;
+      color: #fff !important;
       background:
         linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(80, 170, 255, .12));
       border: 1px solid rgba(140, 230, 255, .34);
@@ -5551,10 +3300,7 @@
     }
 
     .b24-premium-award__note {
-      width: 100%;
-      max-width: 1220px;
-      margin: 17px auto 0;
-      padding: 0 5px;
+      margin: clamp(28px, 3vw, 40px) 0 0;
       color: rgba(220, 230, 255, .62);
       font-size: 12px;
       line-height: 1.5;
@@ -5589,8 +3335,6 @@
     @media (max-width: 760px) {
       .b24-premium-award__card {
         display: block;
-        min-height: 0;
-        border-radius: 30px;
       }
 
       .b24-premium-award__visual {
@@ -5602,13 +3346,14 @@
       }
 
       .b24-premium-award__content {
-        padding: 42px clamp(24px, 7vw, 48px) 46px;
+        max-width: 580px;
+        margin: 20px auto 0;
       }
     }
 
     @media (max-width: 520px) {
       .b24-premium-award {
-        padding: 48px 16px;
+        padding: 48px 16px 24px;
       }
 
       .b24-premium-award__badge {
@@ -5618,14 +3363,18 @@
       }
 
       .b24-premium-award__visual {
-        min-height: 335px;
+        min-height: clamp(275px, 86vw, 335px);
+      }
+
+      .b24-premium-award__laurel {
+        width: min(100%, 330px);
       }
 
       .b24-premium-award__medal {
         width: 164px;
       }
 
-      .b24-premium-award__title {
+      #b291706 .b24-premium-award__title {
         font-size: clamp(23px, 7.1vw, 34px);
       }
 
@@ -5659,6 +3408,11 @@
       text-align: center;
     }
 
+    /* Цвет заголовков и ссылок в конструкторе задаёт тема страницы. */
+    #b24-collab-page .b24-security :is(h2, p, a, span) {
+      color: #fff !important;
+    }
+
     .b24-security__header {
       max-width: 930px;
       margin: 0 auto clamp(36px, 5vw, 72px);
@@ -5674,7 +3428,6 @@
 
     .b24-security__subtitle {
       margin: clamp(16px, 2vw, 24px) 0 0;
-      color: #d2e2ff;
       font-size: clamp(16px, 1.7vw, 23px);
       line-height: 1.5;
       text-wrap: balance;
@@ -5705,7 +3458,8 @@
 
     .b24-security__item:hover,
     .b24-security__item:focus-visible {
-      color: #9bfff4;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .b24-security__icon {
@@ -5743,6 +3497,23 @@
       .b24-security__icon {
         width: 54px;
       }
+    }
+
+    /* В старой версии страницы Битрикс24 после лендинга остался отдельный блок AI.
+       Скрываем только его копию на опубликованной странице. */
+    .landing-public-mode > .block-html:has(#b24-collab-page .b24-collab-ai)
+      ~ .block-html > .landing-block > .b24-collab-ai[aria-labelledby="b24-collab-ai-title"] {
+      display: none !important;
+    }
+
+    @supports not selector(:has(*)) {
+      .landing-public-mode > #b292286 > .landing-block > .b24-collab-ai {
+        display: none !important;
+      }
+    }
+
+    .b24-collab-footer {
+      background-color: #fff;
     }
 
     /* 9_final */
@@ -6131,7 +3902,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="b24-collab-page">
     <!-- hero.html -->
     <section class="b24-collab-hero" aria-labelledby="b24-collab-hero-title">
       <span class="b24-collab-hero__particle b24-collab-hero__particle--1"></span>
@@ -6185,7 +3956,6 @@
               <path class="b24-collab-hero__award-spark" d="M24 8.6v4.2M24 25.2v4.2M13.6 19h4.2M30.2 19h4.2"/>
             </svg>
           </span>
-          <span class="b24-collab-hero__award-divider" aria-hidden="true"></span>
           <span class="b24-collab-hero__award-text">Битрикс24 — лидер российского рынка коммуникационных платформ</span>
         </a>
       </div>
@@ -6264,23 +4034,23 @@
     </section>
 
     <!-- 2_messenger.html -->
-    <section class="b24-messenger" aria-labelledby="b24-messenger-title">
-      <span class="b24-messenger__glow b24-messenger__glow--left" aria-hidden="true"></span>
-      <span class="b24-messenger__glow b24-messenger__glow--right" aria-hidden="true"></span>
+    <section class="b24-messenger b24-feature" aria-labelledby="b24-messenger-title">
+      <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
+      <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
-      <div class="b24-messenger__container">
-        <header class="b24-messenger__header">
-          <p class="b24-messenger__eyebrow"><span class="b24-messenger__eyebrow-text">Мессенджер</span></p>
-          <h2 class="b24-messenger__title" id="b24-messenger-title">Работа начинается с общения</h2>
-          <p class="b24-messenger__subtitle">
-            Чаты, каналы, реакции, голосовые и видео-сообщения — всё как в привычных мессенджерах, но внутри рабочего пространства.
+      <div class="b24-feature__container">
+        <header class="b24-feature__header">
+          <p class="b24-feature__eyebrow b24-messenger__eyebrow"><span class="b24-feature__eyebrow-text">Мессенджер</span></p>
+          <h2 class="b24-feature__title" id="b24-messenger-title">Работа начинается с общения</h2>
+          <p class="b24-feature__subtitle">
+            Чаты, каналы, реакции, голосовые и видеосообщения — всё как в привычных мессенджерах, но внутри рабочего пространства.
           </p>
         </header>
 
-        <div class="b24-messenger__layout">
-          <div class="b24-messenger__visual">
+        <div class="b24-feature__layout">
+          <div class="b24-feature__visual">
             <img
-              class="b24-messenger__image"
+              class="b24-feature__image"
               src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/company/chat/4.1440w.png.webp?1781520906432"
               width="1440" height="858"
               alt="Рабочий чат в Битрикс24 с каналами, реакциями, файлами и голосовыми сообщениями"
@@ -6288,74 +4058,50 @@
             />
           </div>
 
-          <div class="b24-messenger__content">
-            <div class="b24-messenger__cards">
-              <article class="b24-messenger__card">
-                <span class="b24-messenger__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M8 18.5 4 21v-5.1A8 8 0 1 1 8 18.5Z"/><path d="M8 10h8M8 14h5"/></svg>
-                </span>
-                <h3 class="b24-messenger__card-title">Чаты команды</h3>
-                <p class="b24-messenger__card-text">Личные и групповые чаты для ежедневной работы</p>
-              </article>
-
-              <article class="b24-messenger__card">
-                <span class="b24-messenger__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="m5 14-2-2 2-2h3l8-5v14l-8-5H5Z"/><path d="M8 14v4a2 2 0 0 0 2 2h1M19 9a4 4 0 0 1 0 6"/></svg>
-                </span>
-                <h3 class="b24-messenger__card-title">Каналы</h3>
-                <p class="b24-messenger__card-text">Новости компании, отделов и проектов</p>
-              </article>
-
-              <article class="b24-messenger__card">
-                <span class="b24-messenger__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></svg>
-                </span>
-                <h3 class="b24-messenger__card-title">Реакции и emoji</h3>
-                <p class="b24-messenger__card-text">Быстрая коммуникация без лишних сообщений</p>
-              </article>
-
-              <article class="b24-messenger__card">
-                <span class="b24-messenger__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M8 13h8"/></svg>
-                </span>
-                <h3 class="b24-messenger__card-title">Папки чатов</h3>
-                <p class="b24-messenger__card-text">Организуйте коммуникации по проектам и командам</p>
-              </article>
-            </div>
-
-            <div class="b24-messenger__note">
-              <span class="b24-messenger__note-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.7 7 10 4.1-1.3 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <p>Вся история общения, файлы и решения остаются в рабочем пространстве команды.</p>
-            </div>
-          </div>
+          <ul class="b24-feature__points">
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Перенос из Telegram</h3>
+              <p class="b24-feature__point-text">Переписки, группы и каналы — вместе с файлами и участниками</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Опросы и голосования</h3>
+              <p class="b24-feature__point-text">Собирайте мнение команды прямо в чатах и каналах</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Папки чатов</h3>
+              <p class="b24-feature__point-text">Обсуждения по проектам и командам</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Транскрибация с эмоциями</h3>
+              <p class="b24-feature__point-text">BitrixGPT расшифрует сообщения и покажет настроение собеседника</p>
+            </li>
+          </ul>
         </div>
 
-        <div class="b24-messenger__actions">
-          <a class="b24-messenger__btn b24-messenger__btn--primary" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+        <div class="b24-feature__actions">
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
         </div>
       </div>
     </section>
 
     <!-- 3_calls.html -->
-    <section class="b24-calls" aria-labelledby="b24-calls-title">
-      <span class="b24-calls__glow b24-calls__glow--left" aria-hidden="true"></span>
-      <span class="b24-calls__glow b24-calls__glow--right" aria-hidden="true"></span>
+    <section class="b24-calls b24-feature b24-feature--text-first" aria-labelledby="b24-calls-title">
+      <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
+      <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
-      <div class="b24-calls__container">
-        <header class="b24-calls__header">
-          <p class="b24-calls__eyebrow"><span class="b24-calls__eyebrow-text">Видеозвонки в Битрикс24</span></p>
-          <h2 class="b24-calls__title" id="b24-calls-title">Созвоны без ссылок и хаоса</h2>
-          <p class="b24-calls__subtitle">
+      <div class="b24-feature__container">
+        <header class="b24-feature__header">
+          <p class="b24-feature__eyebrow b24-calls__eyebrow"><span class="b24-feature__eyebrow-text">Видеозвонки в Битрикс24</span></p>
+          <h2 class="b24-feature__title" id="b24-calls-title">Созвоны без ссылок и хаоса</h2>
+          <p class="b24-feature__subtitle">
             Звонок приходит прямо в приложение — как обычный вызов коллеге. Без браузеров, ссылок и переключения между сервисами.
           </p>
         </header>
 
-        <div class="b24-calls__layout">
-          <div class="b24-calls__visual">
+        <div class="b24-feature__layout">
+          <div class="b24-feature__visual">
             <img
-              class="b24-calls__image"
+              class="b24-feature__image"
               src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/company/chat/3.1600w.png.webp?1780063682225"
               width="1600" height="899"
               alt="Интерфейс видеозвонка в Битрикс24"
@@ -6363,74 +4109,50 @@
             />
           </div>
 
-          <div class="b24-calls__content">
-            <div class="b24-calls__cards">
-              <article class="b24-calls__card">
-                <span class="b24-calls__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 4.8 8.5 3a1.8 1.8 0 0 1 2.8.5l1 2.3a1.8 1.8 0 0 1-.4 2l-1 1a11 11 0 0 0 4.3 4.3l1-1a1.8 1.8 0 0 1 2-.4l2.3 1a1.8 1.8 0 0 1 .5 2.8l-1.8 1.9c-.9.9-2.2 1.3-3.5.9A16.8 16.8 0 0 1 5.7 8.3c-.4-1.3 0-2.6.9-3.5Z"/><path d="M15 5.5a4 4 0 0 1 3.5 3.5M15.5 2.5A7 7 0 0 1 21.5 8.5"/></svg>
-                </span>
-                <h3 class="b24-calls__card-title">Быстрое подключение</h3>
-                <p class="b24-calls__card-text">Без браузеров и бесконечных ссылок</p>
-              </article>
-
-              <article class="b24-calls__card">
-                <span class="b24-calls__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="12" height="9" rx="2.2"/><path d="m15 9.2 4.2-2.4A1.2 1.2 0 0 1 21 7.9v5.2a1.2 1.2 0 0 1-1.8 1L15 11.8V9.2Z"/><path d="M8 19h8M12 15v4"/></svg>
-                </span>
-                <h3 class="b24-calls__card-title">HD-видео и демонстрация экрана</h3>
-                <p class="b24-calls__card-text">Для встреч, обсуждений и презентаций</p>
-              </article>
-
-              <article class="b24-calls__card">
-                <span class="b24-calls__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 12.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M2.8 19.5a5.7 5.7 0 0 1 11.4 0"/><path d="M16.5 12.2a3 3 0 1 0-1-5.8"/><path d="M15.8 15a5.2 5.2 0 0 1 5.4 4.5"/></svg>
-                </span>
-                <h3 class="b24-calls__card-title">Звонки для больших команд</h3>
-                <p class="b24-calls__card-text">Онлайн-встречи для всей компании</p>
-              </article>
-
-              <article class="b24-calls__card">
-                <span class="b24-calls__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 4h6"/><path d="M9 12h.01M15 12h.01"/><path d="M9 15.5h6"/><path d="M3 12h2M19 12h2"/></svg>
-                </span>
-                <h3 class="b24-calls__card-title">AI Follow-up</h3>
-                <p class="b24-calls__card-text">BitrixGPT зафиксирует договорённости и создаст задачи</p>
-              </article>
-            </div>
-          </div>
+          <ul class="b24-feature__points">
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Быстрое подключение</h3>
+              <p class="b24-feature__point-text">Без браузеров и бесконечных ссылок</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">HD-видео и демонстрация экрана</h3>
+              <p class="b24-feature__point-text">Для встреч, обсуждений и презентаций</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Звонки для больших команд</h3>
+              <p class="b24-feature__point-text">Онлайн-встречи для всей компании</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">AI Follow-up</h3>
+              <p class="b24-feature__point-text">BitrixGPT зафиксирует договорённости и создаст задачи</p>
+            </li>
+          </ul>
         </div>
 
-        <div class="b24-calls__actions">
-          <a class="b24-calls__button" href="https://www.bitrix24.ru/create.php?b24_type=social">
-            <span class="b24-calls__button-text">Получить бесплатно</span>
-            <span class="b24-calls__button-arrow" aria-hidden="true">
-              <svg viewBox="0 0 18 18" focusable="false">
-                <path d="M3.75 9h10.5m-4.4-4.35L14.25 9l-4.4 4.35" />
-              </svg>
-            </span>
-          </a>
+        <div class="b24-feature__actions">
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
         </div>
       </div>
     </section>
 
     <!-- 4_guests.html -->
-    <section class="b24-guests" aria-labelledby="b24-guests-title">
-      <span class="b24-guests__glow b24-guests__glow--left" aria-hidden="true"></span>
-      <span class="b24-guests__glow b24-guests__glow--right" aria-hidden="true"></span>
+    <section class="b24-guests b24-feature b24-feature--text-first" aria-labelledby="b24-guests-title">
+      <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
+      <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
-      <div class="b24-guests__container">
-        <header class="b24-guests__header">
-          <p class="b24-guests__eyebrow"><span class="b24-guests__eyebrow-text">Проекты AI с внешними участниками</span></p>
-          <h2 class="b24-guests__title" id="b24-guests-title">Работайте не только внутри компании</h2>
-          <p class="b24-guests__subtitle">
+      <div class="b24-feature__container">
+        <header class="b24-feature__header">
+          <p class="b24-feature__eyebrow b24-guests__eyebrow"><span class="b24-feature__eyebrow-text">Проекты AI с внешними участниками</span></p>
+          <h2 class="b24-feature__title" id="b24-guests-title">Работайте не только внутри компании</h2>
+          <p class="b24-feature__subtitle">
             Подключайте клиентов, подрядчиков и партнёров к чатам, задачам и обсуждениям — без сложного онбординга и переключения между сервисами.
           </p>
         </header>
 
-        <div class="b24-guests__layout">
-          <div class="b24-guests__visual">
+        <div class="b24-feature__layout">
+          <div class="b24-feature__visual">
             <img
-              class="b24-guests__image"
+              class="b24-feature__image"
               src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/company/collabs/2.1176w.png.webp?1780063682225"
               width="1176" height="660"
               alt="Чат с внешними участниками в Битрикс24"
@@ -6438,75 +4160,52 @@
             />
           </div>
 
-          <div class="b24-guests__content">
-            <div class="b24-guests__cards">
-              <article class="b24-guests__card">
-                <span class="b24-guests__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1L10.9 5"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
-                </span>
-                <h3 class="b24-guests__card-title">Приглашение по ссылке</h3>
-                <p class="b24-guests__card-text">Подключайте внешних участников за секунды</p>
-              </article>
-
-              <article class="b24-guests__card">
-                <span class="b24-guests__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M8 18.5 4 21v-5.1A8 8 0 1 1 8 18.5Z"/><path d="M8 10h8M8 14h5"/></svg>
-                </span>
-                <h3 class="b24-guests__card-title">Общие чаты</h3>
-                <p class="b24-guests__card-text">Команда, клиенты и подрядчики общаются вместе</p>
-              </article>
-
-              <article class="b24-guests__card">
-                <span class="b24-guests__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
-                </span>
-                <h3 class="b24-guests__card-title">Контроль доступа</h3>
-                <p class="b24-guests__card-text">Настраивайте, кто видит историю, файлы и задачи</p>
-              </article>
-
-              <article class="b24-guests__card">
-                <span class="b24-guests__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3Z"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z"/></svg>
-                </span>
-                <h3 class="b24-guests__card-title">Нет хаоса</h3>
-                <p class="b24-guests__card-text">Не нужно собирать переписки из разных мессенджеров</p>
-              </article>
-            </div>
-
-            <div class="b24-guests__note">
-              <span class="b24-guests__note-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.7 7 10 4.1-1.3 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <p>Клиенты и подрядчики работают рядом с командой, но доступ остаётся под контролем.</p>
-            </div>
-          </div>
+          <ul class="b24-feature__points">
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Приглашение по ссылке</h3>
+              <p class="b24-feature__point-text">Подключайте внешних участников за секунды</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Общие чаты</h3>
+              <p class="b24-feature__point-text">Команда, клиенты и подрядчики общаются вместе</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Контроль доступа</h3>
+              <p class="b24-feature__point-text">Настраивайте, кто видит историю, файлы и задачи</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Нет хаоса</h3>
+              <p class="b24-feature__point-text">Не нужно собирать переписки из разных мессенджеров</p>
+            </li>
+          </ul>
         </div>
 
-        <div class="b24-guests__actions">
-          <a class="b24-guests__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+        <p class="b24-feature__note">Клиенты и подрядчики работают рядом с командой, но доступ остаётся под контролем.</p>
+
+        <div class="b24-feature__actions">
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
         </div>
       </div>
     </section>
 
     <!-- 5_workflow.html -->
-    <section class="b24-workflow" aria-labelledby="b24-workflow-title">
-      <span class="b24-workflow__glow" aria-hidden="true"></span>
-      <span class="b24-workflow__orb b24-workflow__orb--one" aria-hidden="true"></span>
-      <span class="b24-workflow__orb b24-workflow__orb--two" aria-hidden="true"></span>
+    <section class="b24-workflow b24-feature b24-feature--text-first" aria-labelledby="b24-workflow-title">
+      <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
+      <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
-      <div class="b24-workflow__container">
-        <header class="b24-workflow__header">
-          <p class="b24-workflow__eyebrow"><span class="b24-workflow__eyebrow-text">Задачи и проекты</span></p>
-          <h2 class="b24-workflow__title" id="b24-workflow-title">Обсуждение там, где идёт работа</h2>
-          <p class="b24-workflow__subtitle">
+      <div class="b24-feature__container">
+        <header class="b24-feature__header">
+          <p class="b24-feature__eyebrow b24-workflow__eyebrow"><span class="b24-feature__eyebrow-text">Задачи и проекты</span></p>
+          <h2 class="b24-feature__title" id="b24-workflow-title">Обсуждение там, где идёт работа</h2>
+          <p class="b24-feature__subtitle">
             Задачи, комментарии, звонки и документы объединены в одном пространстве — команда видит контекст и быстрее двигает проекты вперёд.
           </p>
         </header>
 
-        <div class="b24-workflow__layout">
-          <div class="b24-workflow__visual">
+        <div class="b24-feature__layout">
+          <div class="b24-feature__visual">
             <img
-              class="b24-workflow__image"
+              class="b24-feature__image"
               src="https://www.bitrix24.ru/upload/optimizer/converted/images/content_ru/features/tasks/1.1600w.png.webp?1780063682225"
               width="1600" height="876"
               alt="Интерфейс задач и проектов в Битрикс24"
@@ -6514,58 +4213,36 @@
             />
           </div>
 
-          <div class="b24-workflow__content">
-            <div class="b24-workflow__cards">
-              <article class="b24-workflow__card">
-                <span class="b24-workflow__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 18.5 4 21v-4.7A7.5 7.5 0 1 1 7.5 18.5Z"/><path d="M8 10h8M8 13.5h5.5"/></svg>
-                </span>
-                <h3 class="b24-workflow__card-title">Чат внутри задачи</h3>
-                <p class="b24-workflow__card-text">Вся история обсуждений рядом с работой</p>
-              </article>
-
-              <article class="b24-workflow__card">
-                <span class="b24-workflow__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5z"/><path d="M9 5v14M15 5v14M5 10h14"/></svg>
-                </span>
-                <h3 class="b24-workflow__card-title">Канбан и проекты</h3>
-                <p class="b24-workflow__card-text">Гибкое управление задачами и этапами</p>
-              </article>
-
-              <article class="b24-workflow__card">
-                <span class="b24-workflow__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 12.5 5.8-5.8a3 3 0 1 1 4.2 4.2l-7 7a4.5 4.5 0 0 1-6.4-6.4l6.7-6.7"/><path d="m10.5 14.5 5.7-5.7"/></svg>
-                </span>
-                <h3 class="b24-workflow__card-title">Файлы и комментарии</h3>
-                <p class="b24-workflow__card-text">Документы, решения и правки не теряются</p>
-              </article>
-
-              <article class="b24-workflow__card">
-                <span class="b24-workflow__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="m13 2-8 12h6l-1 8 9-13h-6l0-7Z"/></svg>
-                </span>
-                <h3 class="b24-workflow__card-title">Быстрые решения</h3>
-                <p class="b24-workflow__card-text">Меньше переключений — выше скорость работы</p>
-              </article>
-            </div>
-
-            <div class="b24-workflow__note">
-              <span class="b24-workflow__note-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.7 7 10 4.1-1.3 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <p>Обсуждение, файлы и решения остаются внутри задачи — команда всегда понимает, что делать дальше.</p>
-            </div>
-          </div>
+          <ul class="b24-feature__points">
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Чат внутри задачи</h3>
+              <p class="b24-feature__point-text">Вся история обсуждений рядом с работой</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Канбан и проекты</h3>
+              <p class="b24-feature__point-text">Гибкое управление задачами и этапами</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Файлы и комментарии</h3>
+              <p class="b24-feature__point-text">Документы, решения и правки не теряются</p>
+            </li>
+            <li class="b24-feature__point">
+              <h3 class="b24-feature__point-title">Быстрые решения</h3>
+              <p class="b24-feature__point-text">Меньше переключений — выше скорость работы</p>
+            </li>
+          </ul>
         </div>
 
-        <div class="b24-workflow__actions">
-          <a class="b24-workflow__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+        <p class="b24-feature__note">Обсуждение, файлы и решения остаются внутри задачи — команда всегда понимает, что делать дальше.</p>
+
+        <div class="b24-feature__actions">
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
         </div>
       </div>
     </section>
 
     <!-- 6_collab_ai.html -->
-    <section class="b24-collab-ai" aria-labelledby="b24-collab-ai-title">
+    <section class="b24-collab-ai" aria-labelledby="b24-collab-page-ai-title">
       <span class="b24-collab-ai__ambient" aria-hidden="true"></span>
       <span class="b24-collab-ai__ambient b24-collab-ai__ambient--right" aria-hidden="true"></span>
       <span class="b24-collab-ai__spark b24-collab-ai__spark--one" aria-hidden="true"></span>
@@ -6574,7 +4251,7 @@
       <div class="b24-collab-ai__container">
         <header class="b24-collab-ai__header">
           <p class="b24-collab-ai__eyebrow"><span class="b24-collab-ai__eyebrow-text">AI в Битрикс24</span></p>
-          <h2 class="b24-collab-ai__title" id="b24-collab-ai-title">AI помогает команде работать быстрее</h2>
+          <h2 class="b24-collab-ai__title" id="b24-collab-page-ai-title">AI помогает команде работать быстрее</h2>
           <p class="b24-collab-ai__subtitle">
             BitrixGPT подключается к коммуникациям и рабочим процессам: подводит итоги встреч, помогает с текстами и снимает часть рутины с команды.
           </p>
@@ -6614,27 +4291,23 @@
 
         <div class="b24-crossplatform__cards">
           <article class="b24-crossplatform__card b24-crossplatform__card--web">
-            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5.5" y="7" width="21" height="18" rx="4"/><path d="M5.5 12.5H26.5"/><path d="M10 10H10.01"/><path d="M13.25 10H13.26"/><circle cx="16" cy="18.5" r="4.7"/><path d="M11.3 18.5H20.7"/><path d="M16 13.8C17.25 15.2 17.9 16.75 17.9 18.5C17.9 20.25 17.25 21.8 16 23.2"/><path d="M16 13.8C14.75 15.2 14.1 16.75 14.1 18.5C14.1 20.25 14.75 21.8 16 23.2"/></svg></span>
-            <h3 class="b24-crossplatform__card-title">Web-версия</h3>
-            <p class="b24-crossplatform__card-text">Работайте из браузера без установки дополнительных программ.</p>
+            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="44" height="38" rx="7"/><path d="M10 23H54"/><path d="M18 17.5H18.02"/><path d="M25 17.5H25.02"/><circle cx="32" cy="36" r="10"/><path d="M22 36H42"/><path d="M32 26C34.7 29 36 32.3 36 36C36 39.7 34.7 43 32 46"/><path d="M32 26C29.3 29 28 32.3 28 36C28 39.7 29.3 43 32 46"/></svg></span>
+            <h3 class="b24-crossplatform__card-title">Web<br>версия</h3>
           </article>
 
           <article class="b24-crossplatform__card b24-crossplatform__card--desktop">
-            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5.5" y="6.5" width="21" height="15" rx="3.5"/><path d="M13 25.5H19"/><path d="M16 21.5V25.5"/><path d="M9 25.5H23"/><path d="M11 12.5H20"/><path d="M11 16H16.5"/><path d="M21.5 13.2V17.8L24 19.2"/></svg></span>
-            <h3 class="b24-crossplatform__card-title">Десктоп-приложение</h3>
-            <p class="b24-crossplatform__card-text">Чаты, звонки, уведомления и работа с задачами всегда под рукой.</p>
+            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="44" height="31" rx="6"/><path d="M26 53H38"/><path d="M32 43V53"/><path d="M19 53H45"/><path d="M20 24H39"/><path d="M20 32H33"/><path d="M43 25.5V34.5L49 38"/></svg></span>
+            <h3 class="b24-crossplatform__card-title">Десктоп<br>приложение</h3>
           </article>
 
           <article class="b24-crossplatform__card b24-crossplatform__card--mobile">
-            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="4.5" width="12" height="23" rx="3.5"/><path d="M14.25 7.75H17.75"/><path d="M15 24.25H17"/><path d="M12.75 10.5H19.25"/></svg></span>
-            <h3 class="b24-crossplatform__card-title">Мобильное приложение</h3>
-            <p class="b24-crossplatform__card-text">Общение, встречи и проекты доступны на iOS и Android.</p>
+            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="8" width="24" height="48" rx="7"/><path d="M28 14H36"/><path d="M30 50H34"/><path d="M25 20H39"/><path d="M25 28H39"/><path d="M25 36H34"/></svg></span>
+            <h3 class="b24-crossplatform__card-title">Мобильное<br>приложение</h3>
           </article>
 
           <article class="b24-crossplatform__card b24-crossplatform__card--cloud">
-            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 21.5H21.7C24.65 21.5 27 19.35 27 16.65C27 14.15 25.1 12.1 22.6 11.85C21.65 8.9 19.05 7 15.9 7C12.2 7 9.25 9.65 8.8 13.1C6.65 13.65 5 15.35 5 17.45C5 19.85 7.05 21.5 10.5 21.5Z"/><rect x="10.5" y="24.5" width="11" height="3" rx="1.5"/><path d="M13.5 26H13.51"/><path d="M18.5 26H18.51"/></svg></span>
-            <h3 class="b24-crossplatform__card-title">Облако или коробка</h3>
-            <p class="b24-crossplatform__card-text">Выбирайте формат внедрения под требования вашей компании.</p>
+            <span class="b24-crossplatform__card-icon" aria-hidden="true"><svg class="b24-crossplatform__icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 42H43C49 42 54 37.7 54 32.2C54 27.2 50 23 45 22.5C43.1 16.7 37.8 13 31.5 13C24.2 13 18.3 18.2 17.5 25C13.2 26.1 10 29.5 10 33.7C10 38.6 14.1 42 20 42Z"/><rect x="21" y="49" width="22" height="6" rx="3"/><path d="M27 52H27.02"/><path d="M37 52H37.02"/></svg></span>
+            <h3 class="b24-crossplatform__card-title">Облако<br>или коробка</h3>
           </article>
         </div>
 
@@ -6750,12 +4423,12 @@
               </svg>
             </a>
           </div>
+
+          <p class="b24-premium-award__note">
+            ComNews Research (ООО «Медиа-Бизнес»), июнь 2026 г.
+          </p>
         </div>
       </div>
-
-      <p class="b24-premium-award__note">
-        ComNews Research (ООО «Медиа-Бизнес»), июнь 2026 г.
-      </p>
     </section>
 
     <!-- sovm_rabota/safety.html -->
@@ -6827,50 +4500,50 @@
         </a>
       </div>
     </section>
-  </main>
 
-  <footer class="b24-collab-footer">
-    <!-- 9_final -->
-    <section class="b24-collab-final" aria-labelledby="b24-collab-final-title">
-      <span class="b24-collab-final__ambient b24-collab-final__ambient--cyan" aria-hidden="true"></span>
-      <span class="b24-collab-final__ambient b24-collab-final__ambient--violet" aria-hidden="true"></span>
+    <div class="b24-collab-footer" role="contentinfo">
+      <!-- 9_final -->
+      <section class="b24-collab-final" aria-labelledby="b24-collab-final-title">
+        <span class="b24-collab-final__ambient b24-collab-final__ambient--cyan" aria-hidden="true"></span>
+        <span class="b24-collab-final__ambient b24-collab-final__ambient--violet" aria-hidden="true"></span>
 
-      <div class="b24-collab-final__container">
-        <div class="b24-collab-final__card">
-          <span class="b24-collab-final__star b24-collab-final__star--1" aria-hidden="true"></span>
-          <span class="b24-collab-final__star b24-collab-final__star--2" aria-hidden="true"></span>
-          <span class="b24-collab-final__star b24-collab-final__star--3" aria-hidden="true"></span>
-          <span class="b24-collab-final__star b24-collab-final__star--4" aria-hidden="true"></span>
+        <div class="b24-collab-final__container">
+          <div class="b24-collab-final__card">
+            <span class="b24-collab-final__star b24-collab-final__star--1" aria-hidden="true"></span>
+            <span class="b24-collab-final__star b24-collab-final__star--2" aria-hidden="true"></span>
+            <span class="b24-collab-final__star b24-collab-final__star--3" aria-hidden="true"></span>
+            <span class="b24-collab-final__star b24-collab-final__star--4" aria-hidden="true"></span>
 
-          <div class="b24-collab-final__content">
-            <div class="b24-collab-final__headline">
-              <p class="b24-collab-final__number" aria-label="Более 15 миллионов">15 000 000+</p>
+            <div class="b24-collab-final__content">
+              <div class="b24-collab-final__headline">
+                <p class="b24-collab-final__number" aria-label="Более 15 миллионов">15 000 000+</p>
 
-              <h2 class="b24-collab-final__title" id="b24-collab-final-title">
-                компаний уже зарегистрированы в Битрикс24
-              </h2>
-            </div>
+                <h2 class="b24-collab-final__title" id="b24-collab-final-title">
+                  компаний уже зарегистрированы в Битрикс24
+                </h2>
+              </div>
 
-            <div class="b24-collab-final__action">
-              <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php">Получить бесплатно</a>
+              <div class="b24-collab-final__action">
+                <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php">Получить бесплатно</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="b24-collab-free-info" aria-labelledby="b24-collab-free-info-title">
-      <div class="b24-collab-free-info__container">
-        <h2 class="b24-collab-free-info__title" id="b24-collab-free-info-title">
-          Битрикс24 можно использовать бесплатно
-        </h2>
+      <section class="b24-collab-free-info" aria-labelledby="b24-collab-free-info-title">
+        <div class="b24-collab-free-info__container">
+          <h2 class="b24-collab-free-info__title" id="b24-collab-free-info-title">
+            Битрикс24 можно использовать бесплатно
+          </h2>
 
-        <p class="b24-collab-free-info__text">
-          Некоторые функции и лимиты могут отличаться от платных тарифов. Подробности — на странице «<a class="b24-collab-free-info__link" href="https://www.bitrix24.ru/prices/">Цены</a>».
-        </p>
-      </div>
-    </section>
-  </footer>
+          <p class="b24-collab-free-info__text">
+            Некоторые функции и лимиты могут отличаться от платных тарифов. Подробности — на странице «<a class="b24-collab-free-info__link" href="https://www.bitrix24.ru/prices/">Цены</a>».
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
 
   <script>
     (() => {
