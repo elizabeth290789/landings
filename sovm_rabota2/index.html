@@ -35,6 +35,21 @@
       }
     }
 
+    .b24-cta-arrow {
+      flex: none;
+      margin-inline-end: 0.45em;
+    }
+
+    /* Одинаковая форма стрелки даже в системах без символа ⮞. */
+    @supports (clip-path: inset(0)) {
+      .b24-cta-arrow {
+        width: 0.65em;
+        height: 0.76em;
+        background-color: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%, 27% 50%);
+      }
+    }
+
     /* menu.html */
     :root {
       --b24-collab-menu-height: 76px;
@@ -127,7 +142,7 @@
       justify-content: center;
       flex: 0 0 auto;
       min-height: 44px;
-      padding: 0 26px;
+      padding: 0 17px;
       border-radius: 16px;
       background: #c7f52b;
       color: #112200;
@@ -237,7 +252,7 @@
       }
 
       .b24-collab-menu__button {
-        padding: 0 14px;
+        padding: 0 9px;
         border-radius: 14px;
         font-size: 14px;
         box-shadow: 0 5px 12px rgba(164, 220, 32, 0.14);
@@ -250,20 +265,25 @@
 
     @media (max-width: 380px) {
       .b24-collab-menu__container {
-        padding: 0 4px 0 10px;
+        padding: 0 2px 0 8px;
         gap: 7px;
       }
 
       .b24-collab-menu__button {
-        padding: 0 8px;
+        padding: 0 7px;
         font-size: 13px;
       }
     }
 
     @media (max-width: 340px) {
+      .b24-collab-menu__container {
+        padding-inline: 6px 0;
+      }
+
       .b24-collab-menu__button {
         padding: 0 6px;
         font-size: 12px;
+        letter-spacing: -0.02em;
       }
     }
 
@@ -542,7 +562,7 @@
       align-items: center;
       justify-content: center;
       min-height: 54px;
-      padding: 0 28px;
+      padding: 0 19px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 600;
@@ -1754,7 +1774,7 @@
       justify-content: center;
       min-width: 226px;
       min-height: 62px;
-      padding: 18px 44px;
+      padding: 18px 34px;
       border-radius: 14px;
       color: #112200;
       background: #c7f52b;
@@ -1899,7 +1919,7 @@
         width: 100%;
         min-width: 210px;
         min-height: 58px;
-        padding: 16px 34px;
+        padding: 16px 24px;
         font-size: 17px;
       }
     }
@@ -2146,7 +2166,7 @@
       justify-content: center;
       min-width: 220px;
       min-height: 58px;
-      padding: 0 34px;
+      padding: 0 25px;
       border-radius: 14px;
       color: #112200;
       background: #c7f52b;
@@ -2762,7 +2782,7 @@
       justify-content: center;
       min-width: 226px;
       min-height: 62px;
-      padding: 18px 44px;
+      padding: 18px 34px;
       border-radius: 14px;
       color: #112200;
       background: #c7f52b;
@@ -2851,7 +2871,7 @@
       .b24-crossplatform__orbit { width: 105%; height: 45%; }
       .b24-crossplatform__image { width: 100%; max-height: 330px; }
       .b24-crossplatform__summary { margin-top: 30px; font-size: 14px; text-wrap: balance; }
-      .b24-crossplatform__button { min-width: 210px; min-height: 58px; padding: 16px 34px; font-size: 17px; }
+      .b24-crossplatform__button { min-width: 210px; min-height: 58px; padding: 16px 24px; font-size: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3600,7 +3620,7 @@
       justify-content: center;
       min-width: 240px;
       min-height: 56px;
-      padding: 16px 36px;
+      padding: 16px 26px;
       color: #142100;
       border: 0;
       border-radius: 16px;
@@ -3727,7 +3747,7 @@
         <a href="#security">Безопасность</a>
       </div>
 
-      <a class="b24-collab-menu__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+      <a class="b24-collab-menu__button" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
     </div>
   </nav>
 
@@ -3758,7 +3778,7 @@
           </div>
 
           <div class="b24-collab-hero__actions">
-            <a href="https://www.bitrix24.ru/create.php?b24_type=social" class="b24-collab-hero__btn b24-collab-hero__btn--primary">Получить бесплатно</a>
+            <a href="https://www.bitrix24.ru/create.php?b24_type=social" class="b24-collab-hero__btn b24-collab-hero__btn--primary"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
           </div>
 
           <p class="b24-collab-hero__trust">Бесплатно для неограниченного числа пользователей</p>
@@ -3915,7 +3935,7 @@
         </div>
 
         <div class="b24-feature__actions">
-          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
         </div>
       </div>
     </section>
@@ -3966,7 +3986,7 @@
         </div>
 
         <div class="b24-feature__actions">
-          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
         </div>
       </div>
     </section>
@@ -4017,7 +4037,7 @@
         </div>
 
         <div class="b24-feature__actions">
-          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
         </div>
       </div>
     </section>
@@ -4068,7 +4088,7 @@
         </div>
 
         <div class="b24-feature__actions">
-          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+          <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
         </div>
       </div>
     </section>
@@ -4101,7 +4121,7 @@
           </div>
 
           <div class="b24-collab-ai__action">
-            <a class="b24-collab-ai__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Начать бесплатно</a>
+            <a class="b24-collab-ai__button" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Начать бесплатно</a>
           </div>
         </div>
       </div>
@@ -4171,7 +4191,7 @@
         </p>
 
         <div class="b24-crossplatform__actions">
-          <a class="b24-crossplatform__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
+          <a class="b24-crossplatform__button" href="https://www.bitrix24.ru/create.php?b24_type=social"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
         </div>
       </div>
     </section>
@@ -4340,7 +4360,7 @@
         <h2 class="b24-collab-final__title" id="b24-collab-final-title">
           компаний уже зарегистрированы в Битрикс24
         </h2>
-        <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php">Получить бесплатно</a>
+        <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php"><span class="b24-cta-arrow" aria-hidden="true">⮞</span> Получить бесплатно</a>
       </section>
 
       <section class="b24-collab-free-info" aria-labelledby="b24-collab-free-info-title">
