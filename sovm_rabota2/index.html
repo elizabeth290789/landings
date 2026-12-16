@@ -89,12 +89,16 @@
 
     .b24-collab-menu__links {
       display: flex;
-      gap: clamp(20px, 2.4vw, 34px);
+      gap: inherit;
     }
 
     @media (min-width: 992px) {
+      .b24-collab-menu__container {
+        gap: clamp(20px, 2.4vw, 34px);
+      }
+
       .b24-collab-menu__links {
-        margin-inline-start: clamp(0px, 30vw - 300px, 96px);
+        margin-inline-start: auto;
       }
     }
 
@@ -624,25 +628,22 @@
       outline: 2px solid #fff;
     }
 
-    .b24-collab-hero__award::after {
-      content: "";
-      position: absolute;
-      left: clamp(18px, 12vw, 180px);
-      right: clamp(18px, 12vw, 180px);
-      bottom: 0;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        rgba(43, 116, 255, 0),
-        rgba(43, 116, 255, 0.6),
-        rgba(127, 93, 255, 0.54),
-        rgba(240, 96, 223, 0.5),
-        rgba(198, 242, 45, 0.52),
-        rgba(43, 116, 255, 0)
-      );
-      background-size: 240% 100%;
-      opacity: 0.48;
-      animation: b24-collab-hero-trust-line 12s linear infinite;
+    .b24-collab-hero__award:visited {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+    }
+
+    .b24-collab-hero__award:hover,
+    .b24-collab-hero__award:focus-visible {
+      color: rgba(255, 255, 255, 0.98);
+      text-decoration: none;
+    }
+
+    .b24-collab-hero__award:hover .b24-collab-hero__award-icon,
+    .b24-collab-hero__award:focus-visible .b24-collab-hero__award-icon {
+      filter:
+        drop-shadow(0 0 18px rgba(216, 243, 67, 0.34))
+        drop-shadow(0 8px 20px rgba(239, 178, 60, 0.22));
     }
 
     .b24-collab-hero__award-icon {
@@ -650,11 +651,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 54px;
-      color: #f060df;
-      filter: drop-shadow(0 0 16px rgba(219, 77, 255, 0.34));
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
+      color: #d8f343;
+      filter:
+        drop-shadow(0 0 16px rgba(216, 243, 67, 0.28))
+        drop-shadow(0 8px 18px rgba(239, 178, 60, 0.18));
     }
 
     .b24-collab-hero__award-icon svg {
@@ -664,42 +667,33 @@
       overflow: visible;
     }
 
-    .b24-collab-hero__award-ribbon {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 4;
+    .b24-collab-hero__award-cup {
+      fill: url(#b24-collab-hero-trophy-gold);
+      stroke: rgba(255, 255, 255, 0.78);
+      stroke-width: 2.8;
       stroke-linecap: round;
       stroke-linejoin: round;
-      opacity: 0.9;
     }
 
-    .b24-collab-hero__award-medal {
-      fill: rgba(214, 65, 245, 0.18);
-      stroke: currentColor;
-      stroke-width: 4;
-    }
-
-    .b24-collab-hero__award-center {
-      fill: rgba(255, 255, 255, 0.96);
-    }
-
-    .b24-collab-hero__award-spark {
+    .b24-collab-hero__award-handle,
+    .b24-collab-hero__award-stem,
+    .b24-collab-hero__award-base {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.96);
-      stroke-width: 2.4;
+      stroke: url(#b24-collab-hero-trophy-gold);
+      stroke-width: 4.2;
       stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .b24-collab-hero__award-text {
       display: block;
       min-width: 0;
       text-align: center;
-      font-size: clamp(16px, 1.45vw, 20px);
+      font-size: clamp(16px, 1.6vw, 20px);
       font-weight: 600;
       line-height: 1.28;
       letter-spacing: -0.01em;
       text-wrap: balance;
-      text-shadow: 0 0 18px rgba(180, 91, 255, 0.14);
     }
 
     .b24-collab-hero__hero-image,
@@ -752,11 +746,6 @@
     @keyframes b24-collab-hero-particle-float {
       0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
       50% { transform: translate3d(0, -10px, 0); opacity: 0.8; }
-    }
-
-    @keyframes b24-collab-hero-trust-line {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
     }
 
     @media (min-width: 1280px) {
@@ -833,15 +822,13 @@
       }
 
       .b24-collab-hero__award-icon {
-        width: 48px;
-        height: 48px;
-        flex-basis: 48px;
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
       }
 
       .b24-collab-hero__award-text {
-        max-width: 100%;
         font-size: 15px;
-        white-space: normal;
       }
 
       .b24-collab-hero__hero-image {
@@ -849,6 +836,12 @@
         max-width: 560px;
         margin-top: 18px;
         padding-top: 0;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .b24-collab-hero__award-text {
+        max-width: 20em;
       }
     }
 
@@ -1748,16 +1741,6 @@
       line-height: 1.52;
     }
 
-    .b24-feature__note {
-      margin: 36px auto 0;
-      max-width: 860px;
-      text-align: center;
-      text-wrap: balance;
-      font-size: clamp(15px, 1.08vw, 17px);
-      line-height: 1.52;
-      color: #c9daf6;
-    }
-
     .b24-feature__actions {
       display: flex;
       align-items: center;
@@ -1836,17 +1819,14 @@
       72% { background-position: 54% 50%; opacity: 0.9; }
     }
 
-    @media (min-width: 1101px) {
-      .b24-feature--text-first .b24-feature__layout {
-        grid-template-columns: minmax(380px, 0.9fr) minmax(0, 1.5fr);
-      }
-
-      .b24-feature--text-first .b24-feature__visual {
-        order: 1;
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .b24-feature__points {
+        gap: 20px;
+        padding-inline: 8px;
       }
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 991px) {
       .b24-feature__layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 34px;
@@ -3512,22 +3492,17 @@
       }
     }
 
-    .b24-collab-footer {
-      background-color: #fff;
-    }
-
     /* 9_final */
     .b24-collab-final {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      margin: 0;
-      padding: 24px clamp(18px, 3vw, 32px) 32px;
-      overflow: hidden;
-      color: #ffffff;
-      background: #ffffff !important;
-      border: 0 !important;
-      box-shadow: none !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.55vw, 18px);
+      min-height: clamp(270px, 28vw, 360px);
+      padding: clamp(42px, 5.6vw, 68px) clamp(18px, 4vw, 56px) clamp(42px, 4vw, 50px);
+      text-align: center;
+      color: #fff;
     }
 
     .b24-collab-free-info {
@@ -3590,127 +3565,37 @@
       border-radius: 3px;
     }
 
-    .b24-collab-final__ambient {
-      display: none;
-      position: absolute;
-      z-index: -1;
-      width: min(62vw, 860px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      filter: blur(130px);
-      pointer-events: none;
-    }
-
-    .b24-collab-final__ambient--cyan {
-      left: -24%;
-      bottom: -42%;
-      background: rgba(38, 210, 255, 0.19);
-    }
-
-    .b24-collab-final__ambient--violet {
-      top: -32%;
-      right: -24%;
-      background: rgba(128, 82, 255, 0.18);
-    }
-
-    .b24-collab-final__container {
-      width: 80vw;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    .b24-collab-final__card {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      min-height: 328px;
-      overflow: hidden;
-      padding: 18px clamp(36px, 5vw, 64px) 24px;
-      border: 1px solid rgba(150, 220, 255, 0.18);
-      border-radius: 36px;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(70, 230, 255, 0.18), transparent 35%),
-        radial-gradient(circle at 88% 56%, rgba(130, 90, 255, 0.17), transparent 39%),
-        radial-gradient(circle at 8% 78%, rgba(31, 222, 190, 0.1), transparent 34%),
-        #07152f;
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .b24-collab-final__card::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        linear-gradient(115deg, transparent 20%, rgba(113, 241, 255, 0.055) 46%, transparent 70%),
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.09), transparent 32%);
-      pointer-events: none;
-    }
-
-    .b24-collab-final__content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .b24-collab-final__headline {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
     .b24-collab-final__number {
       margin: 0;
-      color: #ffffff;
-      background: linear-gradient(90deg, #ffffff 8%, #8ff8ff 52%, #b7fff1 92%);
+      color: #58f3ff;
+      background-image: linear-gradient(90deg, #2bdcff, #69f6ff 52%, #19c8ff);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-family: Montserrat, sans-serif;
-      font-size: clamp(54px, 5.8vw, 68px);
-      font-weight: 650;
-      line-height: 1;
-      letter-spacing: -0.055em;
+      font-size: clamp(56px, 7vw, 92px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      white-space: nowrap;
       text-shadow:
-        0 0 24px rgba(90, 240, 255, 0.22),
-        0 0 48px rgba(80, 180, 255, 0.14);
+        0 0 24px rgba(90, 240, 255, 0.24),
+        0 0 54px rgba(80, 180, 255, 0.18);
     }
 
     .b24-collab-final__title {
-      max-width: 920px;
+      max-width: 1280px;
       margin: 0;
-      color: #ffffff;
-      font-family: Montserrat, sans-serif;
-      font-size: clamp(32px, 3.2vw, 38px);
+      color: #fff;
+      font-size: clamp(28px, 3.05vw, 40px);
       font-weight: 600;
       line-height: 1.16;
       letter-spacing: -0.035em;
-      text-align: center;
-    }
-
-    .b24-collab-final__action {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      text-wrap: balance;
     }
 
     .b24-collab-final__button {
       display: inline-flex;
+      margin-top: clamp(12px, 1.3vw, 18px);
       align-items: center;
       justify-content: center;
       min-width: 240px;
@@ -3751,28 +3636,6 @@
       outline-offset: 4px;
     }
 
-    .b24-collab-final__star {
-      position: absolute;
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #dffcff;
-      box-shadow: 0 0 6px #baf8ff, 0 0 15px rgba(96, 229, 255, 0.75);
-      animation: b24-collab-final-star 4.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .b24-collab-final__star--1 { top: 18%; left: 9%; }
-    .b24-collab-final__star--2 { top: 28%; right: 11%; width: 3px; height: 3px; animation-delay: 1.1s; }
-    .b24-collab-final__star--3 { bottom: 20%; left: 15%; width: 3px; height: 3px; animation-delay: 2.2s; }
-    .b24-collab-final__star--4 { right: 16%; bottom: 14%; animation-delay: 0.6s; }
-
-    @keyframes b24-collab-final-star {
-      0%, 100% { opacity: 0.25; transform: scale(0.75); }
-      50% { opacity: 0.9; transform: scale(1.2); }
-    }
-
     @media (max-width: 768px) {
       .b24-collab-free-info {
         padding: 24px 16px;
@@ -3791,38 +3654,23 @@
       }
 
       .b24-collab-final {
-        padding: 24px 14px 28px;
-      }
-
-      .b24-collab-final__card {
-        min-height: 390px;
-        padding: 18px 22px 24px;
-        border-radius: 28px;
-      }
-
-      .b24-collab-final__container {
-        width: 100%;
+        min-height: 280px;
+        padding: 40px 16px 46px;
+        gap: 14px;
       }
 
       .b24-collab-final__number {
-        font-size: clamp(46px, 12vw, 64px);
-        letter-spacing: -0.06em;
+        font-size: clamp(40px, 13vw, 64px);
       }
 
       .b24-collab-final__title {
-        font-size: clamp(30px, 7.4vw, 36px);
-        line-height: 1.17;
-      }
-
-      .b24-collab-final__action {
-        width: min(100%, 380px);
-        margin-right: auto;
-        margin-left: auto;
+        max-width: 620px;
+        font-size: clamp(24px, 7vw, 34px);
       }
 
       .b24-collab-final__button {
         padding-inline: 16px;
-        width: 100%;
+        width: min(100%, 380px);
         min-width: 0;
       }
     }
@@ -3838,28 +3686,9 @@
         margin-bottom: 10px;
       }
 
-      .b24-collab-final__card {
-        min-height: 418px;
-        padding: 16px 16px 22px;
-        border-radius: 24px;
-      }
-
-      .b24-collab-final__number {
-        font-size: clamp(42px, 13.2vw, 56px);
-      }
-
-      .b24-collab-final__title {
-        font-size: clamp(25px, 7.9vw, 34px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .b24-collab-final__star {
-        animation: none;
-      }
-
-      .b24-collab-final__button {
-        transition: none;
+      .b24-collab-final {
+        min-height: 260px;
+        padding: 36px 14px 42px;
       }
     }
 
@@ -3948,12 +3777,19 @@
 
         <a href="#b291706" class="b24-collab-hero__award" aria-label="Битрикс24 — лидер российского рынка коммуникационных платформ">
           <span class="b24-collab-hero__award-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false" role="img">
-              <path class="b24-collab-hero__award-ribbon" d="M17.2 29.7 13 42l8.8-4.5L29 44l-3.9-12.7"/>
-              <path class="b24-collab-hero__award-ribbon" d="M30.8 29.7 35 42l-8.8-4.5L19 44l3.9-12.7"/>
-              <circle class="b24-collab-hero__award-medal" cx="24" cy="19" r="13"/>
-              <circle class="b24-collab-hero__award-center" cx="24" cy="19" r="6.2"/>
-              <path class="b24-collab-hero__award-spark" d="M24 8.6v4.2M24 25.2v4.2M13.6 19h4.2M30.2 19h4.2"/>
+            <svg viewBox="0 0 56 56" focusable="false" role="img">
+              <defs>
+                <linearGradient id="b24-collab-hero-trophy-gold" x1="15" y1="6" x2="41" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff7a8"/>
+                  <stop offset="0.42" stop-color="#d8f343"/>
+                  <stop offset="1" stop-color="#efb23c"/>
+                </linearGradient>
+              </defs>
+              <path class="b24-collab-hero__award-handle" d="M18 16h-6c0 8.8 4.2 14.2 11 15.2"/>
+              <path class="b24-collab-hero__award-handle" d="M38 16h6c0 8.8-4.2 14.2-11 15.2"/>
+              <path class="b24-collab-hero__award-cup" d="M17 10.5h22v12.2c0 7.1-4.6 12.8-11 12.8s-11-5.7-11-12.8z"/>
+              <path class="b24-collab-hero__award-stem" d="M28 35.5v8.2"/>
+              <path class="b24-collab-hero__award-base" d="M19.5 48h17M22 43.7h12"/>
             </svg>
           </span>
           <span class="b24-collab-hero__award-text">Битрикс24 — лидер российского рынка коммуникационных платформ</span>
@@ -4085,7 +3921,7 @@
     </section>
 
     <!-- 3_calls.html -->
-    <section class="b24-calls b24-feature b24-feature--text-first" aria-labelledby="b24-calls-title">
+    <section class="b24-calls b24-feature" aria-labelledby="b24-calls-title">
       <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
       <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
@@ -4136,7 +3972,7 @@
     </section>
 
     <!-- 4_guests.html -->
-    <section class="b24-guests b24-feature b24-feature--text-first" aria-labelledby="b24-guests-title">
+    <section class="b24-guests b24-feature" aria-labelledby="b24-guests-title">
       <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
       <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
@@ -4180,8 +4016,6 @@
           </ul>
         </div>
 
-        <p class="b24-feature__note">Клиенты и подрядчики работают рядом с командой, но доступ остаётся под контролем.</p>
-
         <div class="b24-feature__actions">
           <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
         </div>
@@ -4189,7 +4023,7 @@
     </section>
 
     <!-- 5_workflow.html -->
-    <section class="b24-workflow b24-feature b24-feature--text-first" aria-labelledby="b24-workflow-title">
+    <section class="b24-workflow b24-feature" aria-labelledby="b24-workflow-title">
       <span class="b24-feature__glow b24-feature__glow--left" aria-hidden="true"></span>
       <span class="b24-feature__glow b24-feature__glow--right" aria-hidden="true"></span>
 
@@ -4232,8 +4066,6 @@
             </li>
           </ul>
         </div>
-
-        <p class="b24-feature__note">Обсуждение, файлы и решения остаются внутри задачи — команда всегда понимает, что делать дальше.</p>
 
         <div class="b24-feature__actions">
           <a class="b24-feature__btn" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
@@ -4504,31 +4336,11 @@
     <div class="b24-collab-footer" role="contentinfo">
       <!-- 9_final -->
       <section class="b24-collab-final" aria-labelledby="b24-collab-final-title">
-        <span class="b24-collab-final__ambient b24-collab-final__ambient--cyan" aria-hidden="true"></span>
-        <span class="b24-collab-final__ambient b24-collab-final__ambient--violet" aria-hidden="true"></span>
-
-        <div class="b24-collab-final__container">
-          <div class="b24-collab-final__card">
-            <span class="b24-collab-final__star b24-collab-final__star--1" aria-hidden="true"></span>
-            <span class="b24-collab-final__star b24-collab-final__star--2" aria-hidden="true"></span>
-            <span class="b24-collab-final__star b24-collab-final__star--3" aria-hidden="true"></span>
-            <span class="b24-collab-final__star b24-collab-final__star--4" aria-hidden="true"></span>
-
-            <div class="b24-collab-final__content">
-              <div class="b24-collab-final__headline">
-                <p class="b24-collab-final__number" aria-label="Более 15 миллионов">15 000 000+</p>
-
-                <h2 class="b24-collab-final__title" id="b24-collab-final-title">
-                  компаний уже зарегистрированы в Битрикс24
-                </h2>
-              </div>
-
-              <div class="b24-collab-final__action">
-                <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php">Получить бесплатно</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="b24-collab-final__number" aria-label="Более 15 миллионов">15 000 000+</p>
+        <h2 class="b24-collab-final__title" id="b24-collab-final-title">
+          компаний уже зарегистрированы в Битрикс24
+        </h2>
+        <a class="b24-collab-final__button" href="https://www.bitrix24.ru/create.php">Получить бесплатно</a>
       </section>
 
       <section class="b24-collab-free-info" aria-labelledby="b24-collab-free-info-title">
