@@ -87,6 +87,30 @@
       object-fit: contain;
     }
 
+    .b24-collab-menu__links {
+      display: flex;
+      gap: clamp(20px, 2.4vw, 34px);
+    }
+
+    .b24-collab-menu__links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: #2f3742;
+      font-size: clamp(15px, 1.25vw, 17px);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .b24-collab-menu__links a:hover,
+    .b24-collab-menu__links a:focus-visible {
+      color: #0075b4;
+    }
+
+    .b24-collab-menu__toggle {
+      display: none;
+    }
+
     .b24-collab-menu__button {
       display: inline-flex;
       align-items: center;
@@ -128,10 +152,64 @@
       transform: translateY(0);
     }
 
-    .b24-collab-menu__button:focus-visible,
-    .b24-collab-menu__logo-link:focus-visible {
+    .b24-collab-menu :focus-visible {
       outline: 2px solid #1066c2;
-      outline-offset: 4px;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 991px) {
+      .b24-collab-menu__button {
+        margin-left: auto;
+      }
+
+      .b24-collab-menu__toggle {
+        display: grid;
+        place-items: center;
+        order: 1;
+        flex: 0 0 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: #12365b;
+        cursor: pointer;
+      }
+
+      .b24-collab-menu__toggle[aria-expanded="true"] {
+        background: #edf6ff;
+      }
+
+      .b24-collab-menu__toggle[aria-expanded="true"] .b24-collab-menu__bars,
+      .b24-collab-menu__toggle[aria-expanded="false"] .b24-collab-menu__cross,
+      .b24-collab-menu__toggle[aria-expanded="false"] + .b24-collab-menu__links {
+        display: none;
+      }
+
+      .b24-collab-menu__links {
+        position: absolute;
+        inset: 100% 0 auto auto;
+        flex-direction: column;
+        gap: 0;
+        width: min(100%, 380px);
+        max-height: calc(100vh - var(--b24-collab-menu-height));
+        max-height: calc(100dvh - var(--b24-collab-menu-height));
+        overflow-y: auto;
+        padding: 8px 20px 12px;
+        border-top: 1px solid #e4edf6;
+        border-radius: 0 0 16px 16px;
+        background: #fff;
+        box-shadow: 0 16px 32px rgba(5, 20, 52, .2);
+      }
+
+      .b24-collab-menu__links a {
+        min-height: 50px;
+        font-size: 16px;
+      }
+
+      .b24-collab-menu__links a + a {
+        border-top: 1px solid #e4edf6;
+      }
     }
 
     @media (max-width: 640px) {
@@ -140,8 +218,8 @@
       }
 
       .b24-collab-menu__container {
-        padding: 0 16px;
-        gap: 12px;
+        padding: 0 10px 0 16px;
+        gap: 8px;
       }
 
       .b24-collab-menu__logo {
@@ -149,22 +227,33 @@
       }
 
       .b24-collab-menu__button {
-        padding: 0 20px;
+        padding: 0 14px;
         border-radius: 14px;
-        font-size: 15px;
+        font-size: 14px;
         box-shadow: 0 5px 12px rgba(164, 220, 32, 0.14);
+      }
+
+      .b24-collab-menu__links {
+        width: 100%;
       }
     }
 
     @media (max-width: 380px) {
       .b24-collab-menu__container {
-        padding: 0 12px;
-        gap: 8px;
+        padding: 0 4px 0 10px;
+        gap: 7px;
       }
 
       .b24-collab-menu__button {
-        padding: 0 12px;
+        padding: 0 8px;
         font-size: 13px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .b24-collab-menu__button {
+        padding: 0 6px;
+        font-size: 12px;
       }
     }
 
@@ -5563,6 +5652,99 @@
       }
     }
 
+    /* sovm_rabota/safety.html */
+    .b24-security {
+      padding: clamp(42px, 5vw, 72px) 20px clamp(64px, 8vw, 120px);
+      color: #fff;
+      text-align: center;
+    }
+
+    .b24-security__header {
+      max-width: 930px;
+      margin: 0 auto clamp(36px, 5vw, 72px);
+    }
+
+    .b24-security__title {
+      margin: 0;
+      font-size: clamp(29px, 6vw, 48px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .b24-security__subtitle {
+      margin: clamp(16px, 2vw, 24px) 0 0;
+      color: #d2e2ff;
+      font-size: clamp(16px, 1.7vw, 23px);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .b24-security__grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 36px 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .b24-security__item {
+      display: flex;
+      flex: 0 1 220px;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: inherit;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      outline-offset: 6px;
+    }
+
+    .b24-security__item:hover,
+    .b24-security__item:focus-visible {
+      color: #9bfff4;
+    }
+
+    .b24-security__icon {
+      display: flex;
+      width: clamp(68px, 6vw, 88px);
+    }
+
+    .b24-security__icon svg {
+      width: 100%;
+      stroke: currentColor;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 1239px) {
+      .b24-security__grid {
+        max-width: 780px;
+      }
+    }
+
+    @media (max-width: 510px) {
+      .b24-security__grid {
+        gap: 20px;
+      }
+
+      .b24-security__item {
+        flex-basis: 275px;
+        flex-direction: row;
+        gap: 20px;
+        font-size: 17px;
+        text-align: left;
+      }
+
+      .b24-security__icon {
+        width: 54px;
+      }
+    }
+
     /* 9_final */
     .b24-collab-final {
       position: relative;
@@ -5933,6 +6115,18 @@
         />
       </a>
 
+      <button type="button" class="b24-collab-menu__toggle" aria-expanded="false" aria-controls="collab-links" aria-label="Открыть меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true">
+          <path class="b24-collab-menu__bars" d="M3 5h18M3 12h18M3 19h18"/>
+          <path class="b24-collab-menu__cross" d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div class="b24-collab-menu__links" id="collab-links">
+        <a href="#features">Возможности</a>
+        <a href="#crossplatform">Кроссплатформенность</a>
+        <a href="#security">Безопасность</a>
+      </div>
+
       <a class="b24-collab-menu__button" href="https://www.bitrix24.ru/create.php?b24_type=social">Получить бесплатно</a>
     </div>
   </nav>
@@ -5998,7 +6192,7 @@
     </section>
 
     <!-- 1.html -->
-    <section class="b24-collab-tabs" aria-labelledby="b24-collab-tabs-title">
+    <section class="b24-collab-tabs" id="features" aria-labelledby="b24-collab-tabs-title">
       <span class="b24-collab-tabs__orb b24-collab-tabs__orb--one" aria-hidden="true"></span>
       <span class="b24-collab-tabs__orb b24-collab-tabs__orb--two" aria-hidden="true"></span>
       <span class="b24-collab-tabs__spark b24-collab-tabs__spark--one" aria-hidden="true"></span>
@@ -6405,7 +6599,7 @@
     </section>
 
     <!-- 7_crossplatform.html -->
-    <section class="b24-crossplatform" aria-labelledby="b24-crossplatform-title">
+    <section class="b24-crossplatform" id="crossplatform" aria-labelledby="b24-crossplatform-title">
       <span class="b24-crossplatform__glow b24-crossplatform__glow--left" aria-hidden="true"></span>
       <span class="b24-crossplatform__glow b24-crossplatform__glow--right" aria-hidden="true"></span>
 
@@ -6564,6 +6758,78 @@
       </p>
     </section>
 
+    <!-- sovm_rabota/safety.html -->
+    <section class="b24-security" id="security" aria-labelledby="b24-security-title">
+      <header class="b24-security__header">
+        <h2 class="b24-security__title" id="b24-security-title">Безопасность</h2>
+        <p class="b24-security__subtitle">
+          В Битрикс24 предусмотрен комплекс мер, которые помогают защитить данные от несанкционированного доступа и других угроз.
+        </p>
+      </header>
+
+      <div class="b24-security__grid" aria-label="Разделы безопасности Битрикс24">
+        <a class="b24-security__item" href="https://www.bitrix24.ru/security/#nadejnost">
+          <span class="b24-security__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="9" width="36" height="14" rx="4"/>
+              <rect x="14" y="25" width="36" height="14" rx="4"/>
+              <rect x="14" y="41" width="36" height="14" rx="4"/>
+              <path d="M22 16H22.02M22 32H22.02M22 48H22.02"/>
+              <path d="M29 16H42M29 32H42M29 48H42"/>
+            </svg>
+          </span>
+          <span class="b24-security__item-title">Надёжность<br>инфраструктуры</span>
+        </a>
+
+        <a class="b24-security__item" href="https://www.bitrix24.ru/security/#zaschita">
+          <span class="b24-security__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 7.5L50 14.5V29.2C50 41 42.6 51.1 32 56.5C21.4 51.1 14 41 14 29.2V14.5L32 7.5Z"/>
+              <path d="M24.5 32L29.4 36.9L40.5 25.8"/>
+            </svg>
+          </span>
+          <span class="b24-security__item-title">Защита<br>данных</span>
+        </a>
+
+        <a class="b24-security__item" href="https://www.bitrix24.ru/security/#razrabotka">
+          <span class="b24-security__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23 21L12 32L23 43"/>
+              <path d="M41 21L52 32L41 43"/>
+              <path d="M36 14L28 50"/>
+              <path d="M46.5 49.5L51 54M51 54L56 49M51 54V40"/>
+            </svg>
+          </span>
+          <span class="b24-security__item-title">Безопасная<br>разработка</span>
+        </a>
+
+        <a class="b24-security__item" href="https://www.bitrix24.ru/security/#zakon">
+          <span class="b24-security__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 7.5H39L50 18.5V52C50 55 48 57 45 57H20C17 57 14 55 14 52V12.5C14 9.5 17 7.5 20 7.5Z"/>
+              <path d="M39 8V19H50"/>
+              <path d="M23 31.5L27 35.5L35 27.5"/>
+              <path d="M23 44H41"/>
+            </svg>
+          </span>
+          <span class="b24-security__item-title">Соответствие<br>законодательству</span>
+        </a>
+
+        <a class="b24-security__item" href="https://www.bitrix24.ru/security/#monitoring">
+          <span class="b24-security__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.5 32C14 21.5 22 16.2 32 16.2C42 16.2 50 21.5 55.5 32C50 42.5 42 47.8 32 47.8C22 47.8 14 42.5 8.5 32Z"/>
+              <circle cx="32" cy="32" r="8.2"/>
+              <path d="M32 25.5V32L36.5 35"/>
+            </svg>
+          </span>
+          <span class="b24-security__item-title">Центр<br>мониторинга</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b24-collab-footer">
     <!-- 9_final -->
     <section class="b24-collab-final" aria-labelledby="b24-collab-final-title">
       <span class="b24-collab-final__ambient b24-collab-final__ambient--cyan" aria-hidden="true"></span>
@@ -6604,9 +6870,35 @@
         </p>
       </div>
     </section>
-  </main>
+  </footer>
 
   <script>
+    (() => {
+      const toggle = document.querySelector('.b24-collab-menu__toggle');
+      const links = document.getElementById('collab-links');
+
+      function setOpen(open) {
+        if (toggle.getAttribute('aria-expanded') === String(open)) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      }
+
+      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (event) => {
+        if (!toggle.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('focusin', (event) => {
+        if (event.target !== toggle && !links.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      window.matchMedia('(max-width: 991px)').addEventListener('change', () => setOpen(false));
+    })();
+
     (() => {
       const hero = document.querySelector('.b24-collab-hero');
 
